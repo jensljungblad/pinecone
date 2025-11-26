@@ -1,0 +1,37 @@
+<% content_for :title, "Posts" %>
+
+<% if notice %>
+  <div class="notification is-primary">
+    <%= notice %>
+  </div>
+<% end %>
+
+<section class="mb-5">
+  <div class="level">
+    <div class="level-left">
+      <div class="tabs is-toggle" role="navigation" aria-label="tabs">
+        <ul>
+          <li class="<%= 'is-active' if @visibility != 'public' %>">
+            <%= link_to 'Public', admin_posts_path(visibility: 'public') %>
+          </li>
+          <li class="<%= 'is-active' if @visibility == 'private' %>">
+            <%= link_to 'Private', admin_posts_path(visibility: 'private') %>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="level-right">
+      <div class="buttons">
+        <%= link_to 'Visit', '/posts', class: 'button', target: '_blank' %>
+        <%= link_to 'New', new_admin_post_path, class: 'button' %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="posts">
+  <% @posts.each do |post| %>
+    <%= render post %>
+  <% end %>
+</div>

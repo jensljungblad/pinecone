@@ -1,0 +1,72 @@
+<%= form_with(model: [:admin, post], html: { class: "box" }) do |form| %>
+  <% if post.errors.any? %>
+    <div class="notification is-danger">
+      <p class="mb-2"><strong><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</strong></p>
+      <div class="content">
+        <ul>
+          <% post.errors.each do |error| %>
+            <li><%= error.full_message %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :message, class: "label" %>
+    <div class="control">
+      <%= form.text_area :message, class: "input" %>
+    </div>
+  </div>
+
+  <div class="field">
+    <%= form.label :space_id, class: "label" %>
+    <div class="control">
+      <%= form.text_field :space_id, class: "input" %>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="control">
+      <label class="checkbox">
+        <%= form.checkbox :published %>
+        <span>Published</span>
+      </label>
+    </div>
+  </div>
+
+  <%= form.fields_for :attachments do |attachment_fields| %>
+    <div class="field">
+      <% if attachment_fields.object.file.attached? %>
+        <div class="control">
+          <%= image_tag attachment_fields.object.file.variant(resize_to_limit: [200, 200]) %>
+        </div>
+      <% end %>
+
+      <div class="control">
+        <%= attachment_fields.check_box :_destroy %>
+        <%= attachment_fields.label :_destroy, "Remove" %>
+      </div>
+
+      <div class="control"><%= attachment_fields.index %></div>
+    </div>
+  <% end %>
+
+  <%= form.fields_for :attachments, Attachment.new do |attachment_fields| %>
+    <div class="field">
+      <%= attachment_fields.label :file, "Post Image", class: "label" %>
+      <div class="control">
+        <%= attachment_fields.file_field :file, class: "input" %>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <div class="control">
+      <%= form.submit class: "button" %>
+      <% if post.persisted? %>
+        <%= button_to "Delete Post", [:admin, post], method: :delete, class: 'button' %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
