@@ -13,16 +13,16 @@
   <% end %>
 
   <div class="field">
-    <%= form.label :message, class: "label" %>
+    <%= form.label :space_id, class: "label" %>
     <div class="control">
-      <%= form.text_area :message, class: "input" %>
+      <%= form.collection_select :space_id, Space.all, :id, :name, {}, { class: "input" } %>
     </div>
   </div>
 
   <div class="field">
-    <%= form.label :space_id, class: "label" %>
+    <%= form.label :message, class: "label" %>
     <div class="control">
-      <%= form.text_field :space_id, class: "input" %>
+      <%= form.text_area :message, class: "input" %>
     </div>
   </div>
 
@@ -39,7 +39,7 @@
     <div class="field">
       <% if attachment_fields.object.file.attached? %>
         <div class="control">
-          <%= image_tag attachment_fields.object.file.variant(resize_to_limit: [200, 200]) %>
+          <%= image_tag attachment_fields.object.file.variant(resize_to_fill: [150, 150]) %>
         </div>
       <% end %>
 
@@ -64,9 +64,14 @@
   <div class="field">
     <div class="control">
       <%= form.submit class: "button" %>
-      <% if post.persisted? %>
-        <%= button_to "Delete Post", [:admin, post], method: :delete, class: 'button' %>
-      <% end %>
     </div>
+  </div>
+<% end %>
+
+<% if post.persisted? %>
+  <div class="box">
+    <%= form_with(model: [:admin, post], method: :delete, local: true) do |f| %>
+      <%= f.submit "Delete Post", class: 'button', data: { turbo_confirm: "Are you sure?" } %>
+    <% end %>
   </div>
 <% end %>

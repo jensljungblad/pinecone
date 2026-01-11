@@ -32,18 +32,23 @@
             <nav class="menu">
               <p class="menu-label">Content</p>
               <ul class="menu-list">
-                <li><a href="/admin/posts">Posts</a></li>
-                <li><a href="/admin/photos">Photos</a></li>
+                <li><%= link_to "Posts", admin_posts_path %></li>
               </ul>
               <p class="menu-label">Sharing</p>
               <ul class="menu-list">
-                <li><a href="/admin/posts">Spaces</a></li>
-                <li><a href="/admin/photos">Users</a></li>
+                <li><%= link_to "Spaces", admin_spaces_path %></li>
+                <li><a href="/admin/people">People</a></li>
               </ul>
             </nav>
           </aside>
 
           <main class="column">
+            <% if notice %>
+              <div class="notification is-primary">
+                <%= notice %>
+              </div>
+            <% end %>
+
             <%= yield %>
           </main>
         </div>

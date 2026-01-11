@@ -1,22 +1,21 @@
 <% content_for :title, "Posts" %>
 
-<% if notice %>
-  <div class="notification is-primary">
-    <%= notice %>
-  </div>
-<% end %>
-
 <section class="mb-5">
   <div class="level">
     <div class="level-left">
+      <div class="level-item">
+        <h1 class="subtitle is-4">Posts</h1>
+      </div>
+    </div>
+
+    <div class="level-center">
       <div class="tabs is-toggle" role="navigation" aria-label="tabs">
         <ul>
-          <li class="<%= 'is-active' if @visibility != 'public' %>">
-            <%= link_to 'Public', admin_posts_path(visibility: 'public') %>
-          </li>
-          <li class="<%= 'is-active' if @visibility == 'private' %>">
-            <%= link_to 'Private', admin_posts_path(visibility: 'private') %>
-          </li>
+          <% Space.all.each do |space| %>
+            <li class="<%= 'is-active' if @space == space %>">
+              <%= link_to space.name, admin_posts_path(space_id: space.id) %>
+            </li>
+          <% end %>
         </ul>
       </div>
     </div>
@@ -24,7 +23,7 @@
     <div class="level-right">
       <div class="buttons">
         <%= link_to 'Visit', '/posts', class: 'button', target: '_blank' %>
-        <%= link_to 'New', new_admin_post_path, class: 'button' %>
+        <%= link_to 'New', new_admin_post_path(space_id: @space.id), class: 'button' %>
       </div>
     </div>
   </div>
@@ -32,6 +31,33 @@
 
 <div id="posts">
   <% @posts.each do |post| %>
-    <%= render post %>
+    <article id="<%= dom_id post %>" class="box">
+      <div class="is-flex is-justify-content-space-between is-align-items-flex-start mb-4">
+        <header>
+          <h1 class="title is-3"><%= post.message %></h1>
+          <p class="subtitle is-6 has-text-grey">
+            <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
+            <% if post.published %>
+              · <span class="tag is-success">Published</span>
+            <% else %>
+              · <span class="tag">Draft</span>
+            <% end %>
+          </p>
+        </header>
+        <div>
+          <div class="buttons">
+            <%= link_to 'Edit', edit_admin_post_path(post), class: 'button' %>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <% post.attachments.each do |attachment| %>
+          <figure>
+            <%= image_tag attachment.file.variant(resize_to_limit: [800, 800]) %>
+          </figure>
+        <% end %>
+      </div>
+    </article>
   <% end %>
 </div>
