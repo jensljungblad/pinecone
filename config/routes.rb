@@ -4,11 +4,15 @@ Rails.application.routes.draw do
   # Debug information
   mount MissionControl::Jobs::Engine, at: "/debug/jobs"
 
-  resources :posts
-
   namespace :admin do
     resources :posts
     resources :spaces
+
+    root to: "posts#index"
+  end
+
+  scope "/:space_slug" do
+    resources :posts, only: %i[ index show ]
 
     root to: "posts#index"
   end
