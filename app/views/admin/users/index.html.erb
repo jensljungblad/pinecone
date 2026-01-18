@@ -1,0 +1,44 @@
+<% content_for :title, "Spaces" %>
+
+<section class="mb-5">
+  <div class="level">
+    <div class="level-left">
+      <div class="level-item">
+        <h1 class="subtitle is-4">Users</h1>
+      </div>
+    </div>
+
+    <div class="level-right">
+      <div class="buttons">
+        <%= link_to 'Invite', '', class: 'button' %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="table-container">
+  <table class="table is-fullwidth is-hoverable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Spaces</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.name %></td>
+          <td>
+            <div class="tags">
+              <% user.spaces.each do |space| %>
+                <%= link_to space.name, edit_admin_space_path(space), class: 'tag' %>
+              <% end %>
+            </div>
+          </td>
+          <td><%= user.created_at.strftime('%B %d, %Y') %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

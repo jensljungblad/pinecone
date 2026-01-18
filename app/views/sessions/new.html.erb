@@ -1,0 +1,72 @@
+<div class="tabs is-centered">
+  <ul>
+    <li class="is-active" data-tab="passkey"><a>Passkey</a></li>
+    <li data-tab="password"><a>Password</a></li>
+  </ul>
+</div>
+
+<% if flash[:alert] %>
+  <div class="message is-danger">
+    <div class="message-body">
+      <%= flash[:alert] %>
+    </div>
+  </div>
+<% end %>
+
+<!-- Passkey Tab -->
+<div id="passkey-flow" class="tab-content is-active">
+  <div class="field">
+    <label class="label has-text-weight-normal">Username</label>
+    <input type="text" id="passkey-username" class="input" autocomplete="username webauthn" pattern="[a-zA-Z0-9]+">
+  </div>
+
+  <div class="field">
+    <div class="control">
+      <button id="passkey-signin-btn" class="button is-fullwidth">Sign in with passkey</button>
+    </div>
+  </div>
+</div>
+
+<!-- Password Tab -->
+<div id="password-flow" class="tab-content" style="display: none;">
+  <%= form_with url: session_path, method: :post, local: true, scope: :session do |form| %>
+    <div class="field">
+      <%= form.label :username, class: 'label has-text-weight-normal' %>
+      <%= form.text_field :username, class: 'input', autocomplete: 'username', pattern: '[a-zA-Z0-9]+', value: @user&.username %>
+    </div>
+
+    <div class="field">
+      <%= form.label :password, class: 'label has-text-weight-normal' %>
+      <%= form.password_field :password, class: 'input', autocomplete: 'current-password' %>
+    </div>
+
+    <div class="field">
+      <div class="control">
+        <%= form.submit "Sign in with password", class: 'button is-fullwidth' %>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Tab switching
+    document.querySelectorAll('[data-tab]').forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        e.preventDefault();
+        const tabName = tab.getAttribute('data-tab');
+
+        document.querySelectorAll('[data-tab]').forEach(t => t.classList.remove('is-active'));
+        document.querySelectorAll('.tab-content').forEach(c => {
+          c.style.display = 'none';
+          c.classList.remove('is-active');
+        });
+
+        tab.classList.add('is-active');
+        const activeContent = document.getElementById(tabName + '-flow');
+        activeContent.style.display = 'block';
+        activeContent.classList.add('is-active');
+      });
+    });
+  });
+</script>
