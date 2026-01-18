@@ -7,3 +7,6 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+Space.create!(name: "Public", slug: "public", public: true)
+Space.create!(name: "Private", slug: "private", public: false)

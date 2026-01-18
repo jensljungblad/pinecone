@@ -1,0 +1,61 @@
+<% content_for :title, "Posts" %>
+
+<section class="mb-5">
+  <div class="level">
+    <div class="level-left">
+      <div class="level-item">
+        <h1 class="subtitle is-4">Posts</h1>
+      </div>
+    </div>
+
+    <div class="level-center">
+      <div class="tabs is-toggle" role="navigation" aria-label="tabs">
+        <ul>
+          <% Space.all.each do |space| %>
+            <li class="<%= 'is-active' if @space == space %>">
+              <%= link_to space.name, admin_posts_path(space_id: space.id) %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+
+    <div class="level-right">
+      <div class="buttons">
+        <%= link_to 'Visit', posts_path(@space.slug), class: 'button', target: '_blank' %>
+        <%= link_to 'New', new_admin_post_path(space_id: @space.id), class: 'button' %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="posts" class="columns is-multiline">
+  <% @posts.each do |post| %>
+    <div class="column is-one-third">
+      <%= link_to edit_admin_post_path(post), class: "card", style: "height: 100%; display: flex; flex-direction: column; text-decoration: none; color: inherit;" do %>
+        <% if post.attachments.first&.file&.attached? %>
+          <div class="card-image" style="overflow: hidden; height: 300px;">
+            <%= image_tag post.attachments.first.file.variant(resize_to_fill: [600, 600]), style: "width: 100%; height: 100%; object-fit: cover; display: block;" %>
+          </div>
+        <% else %>
+          <div class="card-image" style="overflow: hidden; height: 300px; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center;">
+            <span class="has-text-grey">No image</span>
+          </div>
+        <% end %>
+
+        <div class="card-content" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end;">
+          <p class="subtitle is-6 has-text-grey mb-2">
+            <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
+          </p>
+          <div>
+            <% if post.published %>
+              <span class="tag">Published</span>
+            <% else %>
+              <span class="tag">Draft</span>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
