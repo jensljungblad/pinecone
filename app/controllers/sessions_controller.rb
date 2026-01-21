@@ -1,16 +1,17 @@
 class SessionsController < ApplicationController
   layout "minimal"
   before_action :redirect_if_authenticated, only: [ :new, :create ]
+  rate_limit to: 10, within: 3.minutes, only: :create, with: -> { redirect_to new_session_path, alert: "Try again later." }
 
   def new
-    @user = User.new
   end
 
   def create
-    if params[:credential]
-      authenticate_with_passkey
+    if user = User.authenticate_by(username: params[:username], password: params[:password])
+      session[:user_id] = user.id
+      redirect_to spaces_path, notice: "Signed in successfully"
     else
-      authenticate_with_password
+      redirect_to new_session_path, alert: "Invalid username or password"
     end
   end
 
@@ -20,24 +21,6 @@ class SessionsController < ApplicationController
   end
 
   private
-
-  def authenticate_with_password
-    user = User.find_by(username: params[:session][:username])
-
-    if user&.authenticate(params[:session][:password])
-      session[:user_id] = user.id
-      redirect_to spaces_path, notice: "Signed in successfully"
-    else
-      flash.now[:alert] = "Invalid username or password"
-      @user = User.new(username: params[:session][:username]) # TODO: why set @user here and not above?
-      render :new, status: :unprocessable_entity
-    end
-  end
-
-  def authenticate_with_passkey
-    flash[:alert] = "Passkey authentication not yet implemented"
-    render :new, status: :unprocessable_entity
-  end
 
   def redirect_if_authenticated
     redirect_to spaces_path, notice: "You're already signed in" if current_user

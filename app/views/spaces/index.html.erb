@@ -1,17 +1,10 @@
 <% if @spaces.any? %>
-  <div class="columns is-multiline">
+  <p class="mb-4 has-text-centered has-text-grey">Spaces you have access to</p>
+  <div class="buttons">
     <% @spaces.each do |space| %>
-      <div class="column is-half">
-        <%= link_to root_path(space.slug), class: "box", style: "display: block; text-decoration: none; color: inherit; height: 100%;" do %>
-          <h2 class="title is-5"><%= space.name %></h2>
-          <p class="has-text-grey">View posts and albums</p>
-        <% end %>
-      </div>
+      <%= link_to space.name, root_path(space.slug), class: "button is-fullwidth" %>
     <% end %>
   </div>
 <% else %>
-  <div class="notification">
-    <p>You don't have access to any spaces yet.</p>
-    <p class="mt-2">Ask someone to invite you to their space to get started.</p>
-  </div>
+  <p class="mb-4 has-text-centered has-text-grey">You don't have access to any spaces</p>
 <% end %>
