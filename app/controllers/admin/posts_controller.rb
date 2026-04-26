@@ -1,13 +1,13 @@
 class Admin::PostsController < AdminController
   before_action :set_post, only: %i[ edit update destroy ]
-  before_action :set_space, only: %i[ index new ]
+  before_action :set_circle, only: :index
 
   def index
-    @posts = @space.posts.order(created_at: :desc)
+    @posts = (@circle ? @circle.posts : Post.all).order(created_at: :desc)
   end
 
   def new
-    @post = Post.new(space: @space)
+    @post = Post.new
   end
 
   def edit
@@ -18,7 +18,7 @@ class Admin::PostsController < AdminController
 
     respond_to do |format|
       if @post.save
-        format.html { redirect_to admin_posts_path(space_id: @post.space_id), notice: "Post was successfully created." }
+        format.html { redirect_to admin_posts_path, notice: "Post was successfully created." }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -28,7 +28,7 @@ class Admin::PostsController < AdminController
   def update
     respond_to do |format|
       if @post.update(post_params)
-        format.html { redirect_to admin_posts_path(space_id: @post.space_id), notice: "Post was successfully updated.", status: :see_other }
+        format.html { redirect_to admin_posts_path, notice: "Post was successfully updated.", status: :see_other }
       else
         format.html { render :edit, status: :unprocessable_entity }
       end
@@ -39,7 +39,7 @@ class Admin::PostsController < AdminController
     @post.destroy!
 
     respond_to do |format|
-      format.html { redirect_to admin_posts_path(space_id: @post.space_id), notice: "Post was successfully destroyed.", status: :see_other }
+      format.html { redirect_to admin_posts_path, notice: "Post was successfully destroyed.", status: :see_other }
     end
   end
 
@@ -49,15 +49,11 @@ class Admin::PostsController < AdminController
     @post = Post.find(params.expect(:id))
   end
 
-  def set_space
-    if params[:space_id].present?
-      @space = Space.find(params[:space_id])
-    else
-      @space = Space.first
-    end
+  def set_circle
+    @circle = Circle.find(params[:circle_id]) if params[:circle_id].present?
   end
 
   def post_params
-    params.expect(post: [ :message, :published, :space_id, { attachments_attributes: [ [ :id, :file, :_destroy ] ] } ])
+    params.expect(post: [ :message, :published, { circle_ids: [], attachments_attributes: [ [ :id, :file, :_destroy ] ] } ])
   end
 end

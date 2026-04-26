@@ -1,6 +1,6 @@
 class User < ApplicationRecord
   has_many :memberships, dependent: :destroy
-  has_many :spaces, through: :memberships
+  has_many :circles, through: :memberships
 
   has_secure_password validations: false
 

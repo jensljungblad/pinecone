@@ -11,9 +11,12 @@
     <div class="level-center">
       <div class="tabs is-toggle" role="navigation" aria-label="tabs">
         <ul>
-          <% Space.all.each do |space| %>
-            <li class="<%= 'is-active' if @space == space %>">
-              <%= link_to space.name, admin_posts_path(space_id: space.id) %>
+          <li class="<%= 'is-active' if @circle.nil? %>">
+            <%= link_to "All", admin_posts_path %>
+          </li>
+          <% Circle.order(:name).each do |circle| %>
+            <li class="<%= 'is-active' if @circle == circle %>">
+              <%= link_to circle.name, admin_posts_path(circle_id: circle.id) %>
             </li>
           <% end %>
         </ul>
@@ -22,8 +25,7 @@
 
     <div class="level-right">
       <div class="buttons">
-        <%= link_to 'Visit', posts_path(@space.slug), class: 'button', target: '_blank' %>
-        <%= link_to 'New', new_admin_post_path(space_id: @space.id), class: 'button' %>
+        <%= link_to 'New', new_admin_post_path, class: 'button' %>
       </div>
     </div>
   </div>
@@ -47,9 +49,12 @@
           <p class="subtitle is-6 has-text-grey mb-2">
             <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
           </p>
-          <div>
+          <div class="tags">
+            <% post.circles.each do |circle| %>
+              <span class="tag"><%= circle.name %></span>
+            <% end %>
             <% if post.published %>
-              <span class="tag">Published</span>
+              <span class="tag is-info">Published</span>
             <% else %>
               <span class="tag">Draft</span>
             <% end %>

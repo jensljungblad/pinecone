@@ -8,8 +8,8 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Space.find_or_create_by!(name: "Public", slug: "public", public: true)
-Space.find_or_create_by!(name: "Private", slug: "private", public: false)
+Circle.find_or_create_by!(name: "Family")
+Circle.find_or_create_by!(name: "Friends")
 
-User.find_or_create_by!(username: "jensljungblad", name: "Jens Ljungblad")
-User.find_or_create_by!(username: "chandracarney", name: "Chandra Carney")
+User.find_or_create_by!(username: "jensljungblad", name: "Jens Ljungblad", password: "password")
+User.find_or_create_by!(username: "chandracarney", name: "Chandra Carney", password: "password")

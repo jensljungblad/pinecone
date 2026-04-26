@@ -9,7 +9,7 @@ class SessionsController < ApplicationController
   def create
     if user = User.authenticate_by(username: params[:username], password: params[:password])
       session[:user_id] = user.id
-      redirect_to spaces_path, notice: "Signed in successfully"
+      redirect_to posts_path, notice: "Signed in successfully"
     else
       redirect_to new_session_path, alert: "Invalid username or password"
     end
@@ -23,6 +23,6 @@ class SessionsController < ApplicationController
   private
 
   def redirect_if_authenticated
-    redirect_to spaces_path, notice: "You're already signed in" if current_user
+    redirect_to posts_path, notice: "You're already signed in" if current_user
   end
 end

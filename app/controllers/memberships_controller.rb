@@ -1,6 +1,6 @@
 class MembershipsController < ApplicationController
   layout "minimal"
-  before_action :set_space
+  before_action :set_circle
 
   def new
     @user = User.new
@@ -8,18 +8,18 @@ class MembershipsController < ApplicationController
 
   def create
     @user = User.create!(user_params)
-    @membership = @space.memberships.create!(user: @user)
+    @membership = @circle.memberships.create!(user: @user)
 
-    redirect_to space_posts_path(@space.slug), notice: "Successfully joined the space!"
+    redirect_to posts_path, notice: "Successfully joined #{@circle.name}!"
   end
 
   private
 
-  def set_space
-    @space = Space.find_by!(join_code: params[:join_code])
+  def set_circle
+    @circle = Circle.find_by!(join_code: params[:join_code])
   end
 
   def user_params
-    params.require(:user).permit(:name, :email)
+    params.require(:user).permit(:username, :password, :name)
   end
 end

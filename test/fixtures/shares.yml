@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one_family:
+  circle: family
+  shareable: one (Post)
+
+two_friends:
+  circle: friends
+  shareable: two (Post)

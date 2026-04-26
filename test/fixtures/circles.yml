@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+family:
+  name: Family
+  join_code: AAAA-BBBB-CCCC
+
+friends:
+  name: Friends
+  join_code: DDDD-EEEE-FFFF

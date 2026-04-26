@@ -1,31 +1,31 @@
-<% content_for :title, "Spaces" %>
+<% content_for :title, "Circles" %>
 
 <section class="mb-5">
   <div class="level">
     <div class="level-left">
       <div class="level-item">
-        <h1 class="subtitle is-4">Spaces</h1>
+        <h1 class="subtitle is-4">Circles</h1>
       </div>
     </div>
 
     <div class="level-right">
       <div class="buttons">
-        <%= link_to 'New', new_admin_space_path, class: 'button' %>
+        <%= link_to 'New', new_admin_circle_path, class: 'button' %>
       </div>
     </div>
   </div>
 </section>
 
-<div id="spaces">
+<div id="circles">
   <div class="columns is-multiline">
-    <% @spaces.each do |space| %>
+    <% @circles.each do |circle| %>
       <div class="column is-half">
         <div class="card">
           <div class="card-content">
-            <p class="title is-5"><%= space.name %></p>
+            <p class="title is-5"><%= circle.name %></p>
+            <p class="subtitle is-7 has-text-grey">Join code: <code><%= circle.join_code %></code></p>
             <div class="buttons">
-              <%= link_to 'Edit', edit_admin_space_path(space), class: 'button' %>
-              <%= link_to 'Visit', "/#{space.slug}", class: 'button', target: '_blank' %>
+              <%= link_to 'Edit', edit_admin_circle_path(circle), class: 'button' %>
             </div>
           </div>
         </div>

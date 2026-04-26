@@ -13,9 +13,14 @@
   <% end %>
 
   <div class="field">
-    <%= form.label :space_id, class: "label" %>
+    <%= form.label :circle_ids, "Circles", class: "label" %>
     <div class="control">
-      <%= form.collection_select :space_id, Space.all, :id, :name, {}, { class: "input" } %>
+      <% Circle.order(:name).each do |circle| %>
+        <label class="checkbox mr-3">
+          <%= form.check_box :circle_ids, { multiple: true, checked: post.circle_ids.include?(circle.id) }, circle.id, nil %>
+          <span><%= circle.name %></span>
+        </label>
+      <% end %>
     </div>
   </div>
 

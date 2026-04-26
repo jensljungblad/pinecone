@@ -14,21 +14,18 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :posts
-    resources :spaces
+    resources :circles
     resources :users
 
     root to: "posts#index"
   end
 
-  resources :spaces, only: [ :index ]
   resource :session, only: [ :new, :create, :destroy ]
 
   get "/join/:join_code", to: "memberships#new"
   post "/join/:join_code", to: "memberships#create"
 
-  scope "/:space_slug" do
-    resources :posts, only: %i[ index show ]
+  resources :posts, only: %i[ index show ]
 
-    root to: "posts#index"
-  end
+  root to: "posts#index"
 end

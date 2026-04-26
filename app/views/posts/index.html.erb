@@ -1,19 +1,25 @@
 <div class="section">
   <div class="container is-max-tablet">
     <div id="posts">
-      <% @posts.each do |post| %>
-        <article id="<%= dom_id post %>" class="card mb-5">
-          <div class="card-image" style="overflow: hidden; max-height: 600px;">
-            <%= image_tag post.attachments.first.file.variant(resize_to_fill: [1200, 1200]), style: "width: 100%; height: auto; display: block;" %>
-          </div>
+      <% if @posts.any? %>
+        <% @posts.each do |post| %>
+          <article id="<%= dom_id post %>" class="card mb-5">
+            <% if post.attachments.first&.file&.attached? %>
+              <div class="card-image" style="overflow: hidden; max-height: 600px;">
+                <%= image_tag post.attachments.first.file.variant(resize_to_fill: [1200, 1200]), style: "width: 100%; height: auto; display: block;" %>
+              </div>
+            <% end %>
 
-          <div class="card-content">
-            <p class=""><%= post.message %></p>
-            <p class="subtitle is-7 has-text-grey">
-              <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
-            </p>
-          </div>
-        </article>
+            <div class="card-content">
+              <p class=""><%= post.message %></p>
+              <p class="subtitle is-7 has-text-grey">
+                <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
+              </p>
+            </div>
+          </article>
+        <% end %>
+      <% else %>
+        <p class="has-text-centered has-text-grey">No posts yet.</p>
       <% end %>
     </div>
   </div>
