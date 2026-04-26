@@ -8,3 +8,8 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+a.is-underlined-on-hover:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}

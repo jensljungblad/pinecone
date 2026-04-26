@@ -22,7 +22,7 @@ Rails.application.routes.draw do
 
   resource :session, only: [ :new, :create, :destroy ]
 
-  get "/join/:join_code", to: "memberships#new"
+  get "/join/:join_code", to: "memberships#new", as: :join
   post "/join/:join_code", to: "memberships#create"
 
   resources :posts, only: %i[ index show ]

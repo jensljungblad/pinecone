@@ -11,5 +11,12 @@
 Circle.find_or_create_by!(name: "Family")
 Circle.find_or_create_by!(name: "Friends")
 
-User.find_or_create_by!(username: "jensljungblad", name: "Jens Ljungblad", password: "password")
-User.find_or_create_by!(username: "chandracarney", name: "Chandra Carney", password: "password")
+User.find_or_create_by!(username: "jensljungblad") do |u|
+  u.name = "Jens Ljungblad"
+  u.password = "password"
+end
+
+User.find_or_create_by!(username: "chandracarney") do |u|
+  u.name = "Chandra Carney"
+  u.password = "password"
+end

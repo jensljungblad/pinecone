@@ -9,6 +9,7 @@ class MembershipsController < ApplicationController
   def create
     @user = User.create!(user_params)
     @membership = @circle.memberships.create!(user: @user)
+    session[:user_id] = @user.id
 
     redirect_to posts_path, notice: "Successfully joined #{@circle.name}!"
   end

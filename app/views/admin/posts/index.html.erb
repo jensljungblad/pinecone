@@ -50,11 +50,10 @@
             <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
           </p>
           <div class="tags">
-            <% post.circles.each do |circle| %>
-              <span class="tag"><%= circle.name %></span>
-            <% end %>
-            <% if post.published %>
-              <span class="tag is-info">Published</span>
+            <% if post.circles.any? %>
+              <% post.circles.each do |circle| %>
+                <span class="tag"><%= circle.name %></span>
+              <% end %>
             <% else %>
               <span class="tag">Draft</span>
             <% end %>

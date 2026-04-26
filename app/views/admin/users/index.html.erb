@@ -8,9 +8,18 @@
       </div>
     </div>
 
-    <div class="level-right">
-      <div class="buttons">
-        <%= link_to 'Invite', '', class: 'button' %>
+    <div class="level-center">
+      <div class="tabs is-toggle" role="navigation" aria-label="tabs">
+        <ul>
+          <li class="<%= 'is-active' if @circle.nil? %>">
+            <%= link_to "All", admin_users_path %>
+          </li>
+          <% Circle.order(:name).each do |circle| %>
+            <li class="<%= 'is-active' if @circle == circle %>">
+              <%= link_to circle.name, admin_users_path(circle_id: circle.id) %>
+            </li>
+          <% end %>
+        </ul>
       </div>
     </div>
   </div>
@@ -23,6 +32,7 @@
         <th>Name</th>
         <th>Circles</th>
         <th>Created</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
@@ -37,6 +47,9 @@
             </div>
           </td>
           <td><%= user.created_at.strftime('%B %d, %Y') %></td>
+          <td>
+            <%= link_to 'Edit', edit_admin_user_path(user), class: 'button is-small' %>
+          </td>
         </tr>
       <% end %>
     </tbody>

@@ -12,8 +12,7 @@ class PostsController < ApplicationController
   private
 
   def visible_posts
-    Post.published
-        .joins(:circles)
+    Post.joins(:circles)
         .where(circles: { id: current_user.circle_ids })
         .distinct
   end

@@ -2,8 +2,6 @@
 
 one:
   message: First post
-  published: false
 
 two:
   message: Second post
-  published: false

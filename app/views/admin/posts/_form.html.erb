@@ -15,10 +15,10 @@
   <div class="field">
     <%= form.label :circle_ids, "Circles", class: "label" %>
     <div class="control">
-      <% Circle.order(:name).each do |circle| %>
+      <%= form.collection_check_boxes :circle_ids, Circle.order(:name), :id, :name do |b| %>
         <label class="checkbox mr-3">
-          <%= form.check_box :circle_ids, { multiple: true, checked: post.circle_ids.include?(circle.id) }, circle.id, nil %>
-          <span><%= circle.name %></span>
+          <%= b.check_box %>
+          <span><%= b.text %></span>
         </label>
       <% end %>
     </div>
@@ -28,15 +28,6 @@
     <%= form.label :message, class: "label" %>
     <div class="control">
       <%= form.text_area :message, class: "input" %>
-    </div>
-  </div>
-
-  <div class="field">
-    <div class="control">
-      <label class="checkbox">
-        <%= form.checkbox :published %>
-        <span>Published</span>
-      </label>
     </div>
   </div>
 

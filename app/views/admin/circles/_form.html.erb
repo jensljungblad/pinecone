@@ -19,15 +19,6 @@
     </div>
   </div>
 
-  <% if circle.persisted? %>
-    <div class="field">
-      <%= form.label :join_code, class: "label" %>
-      <div class="control">
-        <input class="input" type="text" value="<%= circle.join_code %>" readonly>
-      </div>
-    </div>
-  <% end %>
-
   <div class="field">
     <div class="control">
       <%= form.submit class: "button" %>
