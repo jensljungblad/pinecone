@@ -8,15 +8,39 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Circle.find_or_create_by!(name: "Family")
-Circle.find_or_create_by!(name: "Friends")
+family = Circle.find_or_create_by!(name: "Family")
+friends = Circle.find_or_create_by!(name: "Friends")
 
 User.find_or_create_by!(username: "jensljungblad") do |u|
   u.name = "Jens Ljungblad"
   u.password = "password"
+  u.admin = true
 end
 
 User.find_or_create_by!(username: "chandracarney") do |u|
   u.name = "Chandra Carney"
   u.password = "password"
+end
+
+User.find_or_create_by!(username: "linnealjungblad") do |u|
+  u.name = "Linnea Ljungblad"
+  u.password = "password"
+end
+
+User.find_or_create_by!(username: "robinrundkvist") do |u|
+  u.name = "Robin Rundkvist"
+  u.password = "password"
+end
+
+User.find_or_create_by!(username: "rickardolsson") do |u|
+  u.name = "Rickard Olsson"
+  u.password = "password"
+end
+
+%w[ jensljungblad chandracarney linnealjungblad ].each do |username|
+  Membership.find_or_create_by!(circle: family, user: User.find_by!(username: username))
+end
+
+%w[ robinrundkvist rickardolsson ].each do |username|
+  Membership.find_or_create_by!(circle: friends, user: User.find_by!(username: username))
 end
