@@ -8,6 +8,8 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+Account.first_or_create!
+
 family = Circle.find_or_create_by!(name: "Family")
 friends = Circle.find_or_create_by!(name: "Friends")
 

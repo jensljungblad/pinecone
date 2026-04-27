@@ -20,12 +20,14 @@ Rails.application.routes.draw do
     root to: "posts#index"
   end
 
+  resources :posts, only: %i[ index show ]
   resource :session, only: [ :new, :create, :destroy ]
 
   get "/join/:join_code", to: "memberships#new", as: :join
   post "/join/:join_code", to: "memberships#create"
 
-  resources :posts, only: %i[ index show ]
+  get "/setup", to: "setup#new", as: :setup
+  post "/setup", to: "setup#create"
 
   root to: "posts#index"
 end

@@ -5,6 +5,8 @@ class ApplicationController < ActionController::Base
   # Changes to the importmap will invalidate the etag for HTML responses
   stale_when_importmap_changes
 
+  before_action :require_account_setup
+
   helper_method :current_user
 
   private
@@ -15,5 +17,9 @@ class ApplicationController < ActionController::Base
 
   def require_authentication
     redirect_to new_session_path, alert: "Please sign in first" unless current_user
+  end
+
+  def require_account_setup
+    redirect_to setup_path unless Account.any?
   end
 end
