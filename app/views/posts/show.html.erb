@@ -9,12 +9,21 @@
 
       <div class="card-content">
         <p class=""><%= @post.message %></p>
-        <p class="subtitle is-7 has-text-grey">
+        <p class="subtitle is-7 has-text-grey mb-3">
           <%= @post.created_at.strftime("%B %-d, %Y at %H:%M") %>
         </p>
+        <%= render "reaction_button", post: @post %>
       </div>
     </article>
 
-    <%= link_to "Back", posts_path, class: "button" %>
+    <% if current_account.enable_comments %>
+      <section id="comments" class="mt-5">
+        <h2 class="subtitle is-5">Comments</h2>
+        <%= render @post.comments %>
+        <%= render "comments/form", post: @post %>
+      </section>
+    <% end %>
+
+    <%= link_to "Back", posts_path, class: "button mt-4" %>
   </div>
 </div>

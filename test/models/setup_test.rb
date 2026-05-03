@@ -7,7 +7,10 @@ class SetupTest < ActiveSupport::TestCase
     Account.delete_all
   end
 
-  test "save creates account and admin user with given settings" do
+  test "save creates account, admin user, default circles" do
+    Share.delete_all
+    Circle.delete_all
+
     setup = Setup.new(
       username: "admin",
       name: "Admin User",
@@ -25,6 +28,9 @@ class SetupTest < ActiveSupport::TestCase
 
     assert_equal "admin", setup.user.username
     assert setup.user.admin?
+
+    assert_equal Setup::DEFAULT_CIRCLE_NAMES.sort, Circle.pluck(:name).sort
+    assert_equal Setup::DEFAULT_CIRCLE_NAMES.sort, setup.circles.map(&:name).sort
   end
 
   test "save returns false and propagates errors when user is invalid" do

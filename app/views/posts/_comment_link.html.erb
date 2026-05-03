@@ -1,0 +1,8 @@
+<% if current_account.enable_comments %>
+  <%= link_to post_path(post, anchor: "comments"), class: "button is-small" do %>
+    <span class="mr-1">💬</span>
+    <% if post.comments.any? %>
+      <span><%= post.comments.size %></span>
+    <% end %>
+  <% end %>
+<% end %>

@@ -16,11 +16,15 @@ Rails.application.routes.draw do
     resources :posts
     resources :circles
     resources :users
+    resource :account, only: %i[ edit update ]
 
     root to: "posts#index"
   end
 
-  resources :posts, only: %i[ index show ]
+  resources :posts, only: %i[ index show ] do
+    resource :reaction, only: %i[ create destroy ]
+    resources :comments, only: %i[ create destroy ]
+  end
   resource :session, only: [ :new, :create, :destroy ]
 
   get "/join/:join_code", to: "memberships#new", as: :join

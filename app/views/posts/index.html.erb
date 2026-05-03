@@ -12,9 +12,13 @@
 
             <div class="card-content">
               <p class=""><%= post.message %></p>
-              <p class="subtitle is-7 has-text-grey">
+              <p class="subtitle is-7 has-text-grey mb-3">
                 <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
               </p>
+              <div class="buttons">
+                <%= render "reaction_button", post: post %>
+                <%= render "comment_link", post: post %>
+              </div>
             </div>
           </article>
         <% end %>

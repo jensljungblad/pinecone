@@ -8,41 +8,24 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Account.first_or_create!
+Setup.new(
+  username: "jensljungblad",
+  name: "Jens Ljungblad",
+  password: "password"
+).save!
 
-family = Circle.find_or_create_by!(name: "Family")
-friends = Circle.find_or_create_by!(name: "Friends")
+family = Circle.find_by!(name: "Family")
+friends = Circle.find_by!(name: "Friends")
 
-User.find_or_create_by!(username: "jensljungblad") do |u|
-  u.name = "Jens Ljungblad"
-  u.password = "password"
-  u.admin = true
-end
+User.create!(username: "chandracarney", name: "Chandra Carney", password: "password")
+User.create!(username: "linnealjungblad", name: "Linnea Ljungblad", password: "password")
+User.create!(username: "robinrundkvist", name: "Robin Rundkvist", password: "password")
+User.create!(username: "rickardolsson", name: "Rickard Olsson", password: "password")
 
-User.find_or_create_by!(username: "chandracarney") do |u|
-  u.name = "Chandra Carney"
-  u.password = "password"
-end
-
-User.find_or_create_by!(username: "linnealjungblad") do |u|
-  u.name = "Linnea Ljungblad"
-  u.password = "password"
-end
-
-User.find_or_create_by!(username: "robinrundkvist") do |u|
-  u.name = "Robin Rundkvist"
-  u.password = "password"
-end
-
-User.find_or_create_by!(username: "rickardolsson") do |u|
-  u.name = "Rickard Olsson"
-  u.password = "password"
-end
-
-%w[ jensljungblad chandracarney linnealjungblad ].each do |username|
-  Membership.find_or_create_by!(circle: family, user: User.find_by!(username: username))
+%w[ chandracarney linnealjungblad ].each do |username|
+  Membership.create!(circle: family, user: User.find_by!(username: username))
 end
 
 %w[ robinrundkvist rickardolsson ].each do |username|
-  Membership.find_or_create_by!(circle: friends, user: User.find_by!(username: username))
+  Membership.create!(circle: friends, user: User.find_by!(username: username))
 end

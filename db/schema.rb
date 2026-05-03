@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_27_015523) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_03_020330) do
   create_table "accounts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.boolean "enable_comments", default: false, null: false
@@ -62,6 +62,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_27_015523) do
     t.index ["join_code"], name: "index_circles_on_join_code", unique: true
   end
 
+  create_table "comments", force: :cascade do |t|
+    t.text "body", null: false
+    t.integer "commentable_id", null: false
+    t.string "commentable_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["commentable_type", "commentable_id", "created_at"], name: "index_comments_on_commentable_and_created_at"
+    t.index ["commentable_type", "commentable_id"], name: "index_comments_on_commentable"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
   create_table "memberships", force: :cascade do |t|
     t.integer "circle_id", null: false
     t.datetime "created_at", null: false
@@ -76,6 +88,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_27_015523) do
     t.datetime "created_at", null: false
     t.text "message", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "reactions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "reactable_id", null: false
+    t.string "reactable_type", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["reactable_type", "reactable_id"], name: "index_reactions_on_reactable"
+    t.index ["user_id", "reactable_type", "reactable_id"], name: "index_reactions_on_user_and_reactable", unique: true
+    t.index ["user_id"], name: "index_reactions_on_user_id"
   end
 
   create_table "shares", force: :cascade do |t|
@@ -102,7 +125,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_27_015523) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "attachments", "posts"
+  add_foreign_key "comments", "users"
   add_foreign_key "memberships", "circles"
   add_foreign_key "memberships", "users"
+  add_foreign_key "reactions", "users"
   add_foreign_key "shares", "circles"
 end
