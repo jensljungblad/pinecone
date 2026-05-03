@@ -4,6 +4,27 @@
   <h1 class="subtitle is-4">Settings</h1>
 </section>
 
+<p class="mb-4">
+  <%= link_to pluralize(User.count, "user"), admin_users_path, class: "has-text-grey is-underlined-on-hover" %>
+  ·
+  <%= link_to pluralize(Post.count, "post"), admin_posts_path, class: "has-text-grey is-underlined-on-hover" %>
+</p>
+
+<div class="field"
+      data-controller="clipboard"
+      data-clipboard-text-value="<%= join_url(join_code: @account.join_code) %>">
+  <div class="field has-addons mb-2">
+    <div class="control is-expanded">
+      <input class="input" type="text" readonly
+              value="<%= join_url(join_code: @account.join_code) %>"
+              onclick="this.select()">
+    </div>
+    <div class="control">
+      <button type="button" class="button" data-action="clipboard#copy">Copy</button>
+    </div>
+  </div>
+</div>
+
 <%= form_with(model: @account, url: admin_account_path, method: :patch, html: { class: "box" }) do |form| %>
   <% if @account.errors.any? %>
     <div class="notification is-danger">

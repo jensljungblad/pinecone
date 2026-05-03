@@ -16,7 +16,7 @@ class ReactionsController < ApplicationController
   private
 
   def set_post
-    @post = Post.visible_to(current_user).find(params[:post_id])
+    @post = Post.find(params[:post_id])
   end
 
   def require_reactions_enabled

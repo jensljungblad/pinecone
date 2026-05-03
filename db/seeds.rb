@@ -14,18 +14,7 @@ Setup.new(
   password: "password"
 ).save!
 
-family = Circle.find_by!(name: "Family")
-friends = Circle.find_by!(name: "Friends")
-
 User.create!(username: "chandracarney", name: "Chandra Carney", password: "password")
 User.create!(username: "linnealjungblad", name: "Linnea Ljungblad", password: "password")
 User.create!(username: "robinrundkvist", name: "Robin Rundkvist", password: "password")
 User.create!(username: "rickardolsson", name: "Rickard Olsson", password: "password")
-
-%w[ chandracarney linnealjungblad ].each do |username|
-  Membership.create!(circle: family, user: User.find_by!(username: username))
-end
-
-%w[ robinrundkvist rickardolsson ].each do |username|
-  Membership.create!(circle: friends, user: User.find_by!(username: username))
-end

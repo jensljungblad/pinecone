@@ -14,7 +14,6 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :posts
-    resources :circles
     resources :users
     resource :account, only: %i[ edit update ]
 
@@ -27,8 +26,8 @@ Rails.application.routes.draw do
   end
   resource :session, only: [ :new, :create, :destroy ]
 
-  get "/join/:join_code", to: "memberships#new", as: :join
-  post "/join/:join_code", to: "memberships#create"
+  get "/join/:join_code", to: "join#new", as: :join
+  post "/join/:join_code", to: "join#create"
 
   get "/setup", to: "setup#new", as: :setup
   post "/setup", to: "setup#create"
