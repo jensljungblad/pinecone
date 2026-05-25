@@ -13,3 +13,11 @@ a.is-underlined-on-hover:hover {
   text-decoration: underline;
   text-decoration-color: currentColor;
 }
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  width: min(360px, calc(100vw - 3rem));
+}

@@ -5,12 +5,12 @@ class ReactionsController < ApplicationController
 
   def create
     @post.reactions.find_or_create_by!(user: current_user)
-    redirect_back_or_to posts_path
+    redirect_back_or_to posts_path, status: :see_other
   end
 
   def destroy
     @post.reactions.where(user: current_user).destroy_all
-    redirect_back_or_to posts_path
+    redirect_back_or_to posts_path, status: :see_other
   end
 
   private

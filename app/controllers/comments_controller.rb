@@ -7,16 +7,16 @@ class CommentsController < ApplicationController
     @comment = @post.comments.build(comment_params.merge(user: current_user))
 
     if @comment.save
-      redirect_to post_path(@post, anchor: helpers.dom_id(@comment))
+      redirect_to post_path(@post, anchor: helpers.dom_id(@comment)), status: :see_other
     else
-      redirect_to post_path(@post), alert: @comment.errors.full_messages.to_sentence
+      redirect_to post_path(@post), alert: @comment.errors.full_messages.to_sentence, status: :see_other
     end
   end
 
   def destroy
     @comment = @post.comments.find(params[:id])
     @comment.destroy! if can_destroy?(@comment)
-    redirect_to post_path(@post)
+    redirect_to post_path(@post), status: :see_other
   end
 
   private
