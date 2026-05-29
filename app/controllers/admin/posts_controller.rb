@@ -49,6 +49,6 @@ class Admin::PostsController < AdminController
   end
 
   def post_params
-    params.expect(post: [ :message, { attachments_attributes: [ [ :id, :file, :_destroy ] ] } ])
+    params.expect(post: [ :message, { attachments_attributes: [ [ :id, :file, :position, :_destroy ] ] } ])
   end
 end
