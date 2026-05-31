@@ -1,0 +1,31 @@
+<div class="section">
+  <div class="container is-max-tablet">
+    <article id="<%= dom_id @post %>" class="card mb-5">
+      <% if @post.attachments.first&.file&.attached? %>
+        <div class="card-image" style="overflow: hidden; max-height: 600px;">
+          <%= image_tag @post.attachments.first.file.variant(resize_to_fill: [1200, 1200]), style: "width: 100%; height: auto; display: block;" %>
+        </div>
+      <% end %>
+
+      <div class="card-content">
+        <p class=""><%= @post.message %></p>
+        <p class="subtitle is-7 has-text-grey mb-3">
+          <%= @post.created_at.strftime("%B %-d, %Y at %H:%M") %>
+        </p>
+        <%= render "reaction_button", post: @post %>
+      </div>
+    </article>
+
+    <% if current_account.enable_comments %>
+      <%= turbo_frame_tag dom_id(@post, :comments) do %>
+        <section id="comments" class="mt-5">
+          <h2 class="subtitle is-5">Comments</h2>
+          <%= render @post.comments %>
+          <%= render "comments/form", post: @post %>
+        </section>
+      <% end %>
+    <% end %>
+
+    <%= link_to "Back", posts_path, class: "button mt-4" %>
+  </div>
+</div>

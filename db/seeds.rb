@@ -8,5 +8,15 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
-Space.create!(name: "Public", slug: "public", public: true)
-Space.create!(name: "Private", slug: "private", public: false)
+return unless Rails.env.development?
+
+Setup.new(
+  username: "alicewren",
+  name: "Alice Wren",
+  password: "password"
+).save!
+
+User.create!(username: "bensutton", name: "Ben Sutton", password: "password")
+User.create!(username: "claraholm", name: "Clara Holm", password: "password")
+User.create!(username: "dmitripark", name: "Dmitri Park", password: "password")
+User.create!(username: "evafalk", name: "Eva Falk", password: "password")

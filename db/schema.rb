@@ -10,7 +10,16 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_31_194805) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_03_020330) do
+  create_table "accounts", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.boolean "enable_comments", default: false, null: false
+    t.boolean "enable_reactions", default: false, null: false
+    t.string "join_code", null: false
+    t.datetime "updated_at", null: false
+    t.index ["join_code"], name: "index_accounts_on_join_code", unique: true
+  end
+
   create_table "active_storage_attachments", force: :cascade do |t|
     t.bigint "blob_id", null: false
     t.datetime "created_at", null: false
@@ -47,26 +56,48 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_31_194805) do
     t.index ["post_id"], name: "index_attachments_on_post_id"
   end
 
+  create_table "comments", force: :cascade do |t|
+    t.text "body", null: false
+    t.integer "commentable_id", null: false
+    t.string "commentable_type", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["commentable_type", "commentable_id", "created_at"], name: "index_comments_on_commentable_and_created_at"
+    t.index ["commentable_type", "commentable_id"], name: "index_comments_on_commentable"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
   create_table "posts", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "message", null: false
-    t.boolean "published", default: false, null: false
-    t.integer "space_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["space_id"], name: "index_posts_on_space_id"
   end
 
-  create_table "spaces", force: :cascade do |t|
+  create_table "reactions", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.string "join_code"
-    t.string "name", null: false
-    t.boolean "public", null: false
-    t.string "slug", null: false
+    t.integer "reactable_id", null: false
+    t.string "reactable_type", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["reactable_type", "reactable_id"], name: "index_reactions_on_reactable"
+    t.index ["user_id", "reactable_type", "reactable_id"], name: "index_reactions_on_user_and_reactable", unique: true
+    t.index ["user_id"], name: "index_reactions_on_user_id"
+  end
+
+  create_table "users", force: :cascade do |t|
+    t.boolean "admin", default: false, null: false
+    t.datetime "created_at", null: false
+    t.string "name", null: false
+    t.string "password_digest"
+    t.datetime "updated_at", null: false
+    t.string "username", null: false
+    t.index ["username"], name: "index_users_on_username", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "attachments", "posts"
-  add_foreign_key "posts", "spaces"
+  add_foreign_key "comments", "users"
+  add_foreign_key "reactions", "users"
 end

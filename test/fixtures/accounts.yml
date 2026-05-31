@@ -1,0 +1,6 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+default:
+  enable_comments: false
+  enable_reactions: false
+  join_code: AAAA-BBBB-CCCC

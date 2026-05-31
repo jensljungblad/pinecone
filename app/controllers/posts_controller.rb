@@ -1,13 +1,11 @@
 class PostsController < ApplicationController
-  before_action :set_space
+  before_action :require_authentication
 
   def index
-    @posts = @space.posts.published.order(created_at: :desc)
+    @posts = Post.order(created_at: :desc)
   end
 
-  private
-
-  def set_space
-    @space = Space.find_by!(slug: params[:space_slug])
+  def show
+    @post = Post.find(params[:id])
   end
 end

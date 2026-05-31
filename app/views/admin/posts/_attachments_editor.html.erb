@@ -1,0 +1,44 @@
+<div data-controller="attachments"
+     data-attachments-field-prefix-value="<%= form.object_name %>[attachments_attributes]">
+
+  <div class="attachments-grid" data-attachments-target="grid">
+    <% post.attachments.order(:position).each_with_index do |attachment, idx| %>
+      <%= form.fields_for :attachments, attachment do |a| %>
+        <div class="attachment-item">
+          <%= a.hidden_field :id %>
+          <%= a.hidden_field :position, value: idx, data: { attachment_position: "" } %>
+          <%= a.hidden_field :_destroy, value: "0", data: { attachment_destroy: "" } %>
+          <% if attachment.file.attached? %>
+            <%= image_tag attachment.file.variant(resize_to_fill: [400, 400]),
+                          class: "attachment-thumb", alt: "" %>
+          <% end %>
+          <button type="button"
+                  class="attachment-delete"
+                  aria-label="Remove photo"
+                  data-action="attachments#removeItem">
+            <span class="icon"><i class="fa-solid fa-xmark"></i></span>
+          </button>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <div class="dropzone"
+       data-attachments-target="dropzone"
+       data-action="dragover->attachments#dragover
+                    dragleave->attachments#dragleave
+                    drop->attachments#drop
+                    click->attachments#openPicker">
+    <p class="mb-2">
+      <span class="icon is-large"><i class="fa-solid fa-image fa-2x"></i></span>
+    </p>
+    <p>Click or drag photos here</p>
+  </div>
+
+  <input type="file"
+         multiple
+         accept="image/*"
+         data-attachments-target="picker"
+         data-action="change->attachments#filesPicked"
+         style="display: none">
+</div>

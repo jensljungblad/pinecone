@@ -1,6 +1,6 @@
 require "test_helper"
 
-class SpaceTest < ActiveSupport::TestCase
+class AccountTest < ActiveSupport::TestCase
   # test "the truth" do
   #   assert true
   # end

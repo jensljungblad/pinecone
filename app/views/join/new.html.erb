@@ -1,0 +1,41 @@
+<p class="mb-3">Welcome! You've been invited to a Pinecone.</p>
+
+<%= form_with model: @user, url: "/join/#{@account.join_code}", method: :post do |form| %>
+  <% if @user.errors.any? %>
+    <div class="message is-danger">
+      <div class="message-body">
+        <strong><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</strong>
+        <ul>
+          <% @user.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :username, class: 'label has-text-weight-normal' %>
+    <%= form.text_field :username, class: 'input', autocomplete: 'username', pattern: '[a-zA-Z0-9]+' %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password, class: 'label has-text-weight-normal' %>
+    <%= form.password_field :password, class: 'input' %>
+  </div>
+
+  <div class="field">
+    <%= form.label :name, "Full name", class: 'label has-text-weight-normal' %>
+    <%= form.text_field :name, class: 'input' %>
+  </div>
+
+  <div class="field">
+    <div class="control">
+      <%= form.submit "Join", class: 'button is-fullwidth' %>
+    </div>
+  </div>
+<% end %>
+
+<p class="mt-4 has-text-centered has-text-grey">
+  Already joined? <%= link_to "Sign in", new_session_path %>
+</p>

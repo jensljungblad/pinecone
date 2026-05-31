@@ -1,0 +1,17 @@
+<article id="<%= dom_id comment %>" class="box mb-3">
+  <div class="is-flex is-justify-content-space-between is-align-items-flex-start">
+    <div>
+      <p><strong><%= comment.user.name %></strong></p>
+      <p class="mb-2"><%= simple_format comment.body %></p>
+      <p class="is-size-7 has-text-grey"><%= comment.created_at.strftime("%B %-d, %Y at %H:%M") %></p>
+    </div>
+
+    <% if comment.user == current_user || current_user.admin? %>
+      <%= button_to "Delete",
+                    post_comment_path(comment.commentable, comment),
+                    method: :delete,
+                    class: "button is-small",
+                    form: { data: { turbo_confirm: "Delete this comment?" } } %>
+    <% end %>
+  </div>
+</article>

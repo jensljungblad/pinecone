@@ -1,0 +1,16 @@
+<%= turbo_frame_tag dom_id(post, :reaction) do %>
+  <% if current_account.enable_reactions %>
+    <% liked = post.reacted_by?(current_user) %>
+    <%= button_to post_reaction_path(post),
+                  method: liked ? :delete : :post,
+                  class: "button is-small #{'has-text-danger' if liked}",
+                  form: { class: "is-inline" } do %>
+      <span class="icon">
+        <i class="<%= liked ? 'fa-solid' : 'fa-regular' %> fa-heart"></i>
+      </span>
+      <% if post.reactions.any? %>
+        <span><%= post.reactions.size %></span>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>

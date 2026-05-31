@@ -1,0 +1,25 @@
+<% if flash[:alert] %>
+  <div class="message is-danger">
+    <div class="message-body">
+      <%= flash[:alert] %>
+    </div>
+  </div>
+<% end %>
+
+<%= form_with url: session_path do |form| %>
+  <div class="field">
+    <%= form.label :username, class: 'label has-text-weight-normal' %>
+    <%= form.text_field :username, class: 'input', autocomplete: 'username', pattern: '[a-zA-Z0-9]+', value: @user&.username %>
+  </div>
+
+  <div class="field">
+    <%= form.label :password, class: 'label has-text-weight-normal' %>
+    <%= form.password_field :password, class: 'input', autocomplete: 'password' %>
+  </div>
+
+  <div class="field">
+    <div class="control">
+      <%= form.submit "Sign in", class: 'button is-fullwidth' %>
+    </div>
+  </div>
+<% end %>

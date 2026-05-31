@@ -1,5 +1,6 @@
 class Post < ApplicationRecord
-  belongs_to :space
+  has_many :reactions, as: :reactable, dependent: :destroy
+  has_many :comments, -> { order(created_at: :asc) }, as: :commentable, dependent: :destroy
 
   has_many :attachments, -> { order(position: :asc) }, dependent: :destroy
 
@@ -7,5 +8,7 @@ class Post < ApplicationRecord
 
   validates :message, presence: true
 
-  scope :published, -> { where(published: true) }
+  def reacted_by?(user)
+    reactions.exists?(user: user)
+  end
 end
