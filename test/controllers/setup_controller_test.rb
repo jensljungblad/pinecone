@@ -2,7 +2,6 @@ require "test_helper"
 
 class SetupControllerTest < ActionDispatch::IntegrationTest
   test "GET /setup renders the form when no account exists" do
-    Membership.delete_all
     User.delete_all
     Account.delete_all
 
@@ -17,7 +16,6 @@ class SetupControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "POST /setup creates account and admin, signs in, redirects to root" do
-    Membership.delete_all
     User.delete_all
     Account.delete_all
 
@@ -39,7 +37,6 @@ class SetupControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "POST /setup re-renders with errors on invalid input" do
-    Membership.delete_all
     User.delete_all
     Account.delete_all
 
@@ -52,7 +49,6 @@ class SetupControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "any request redirects to /setup when no account exists" do
-    Membership.delete_all
     User.delete_all
     Account.delete_all
 
@@ -61,7 +57,6 @@ class SetupControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "health check works without an account" do
-    Membership.delete_all
     User.delete_all
     Account.delete_all
 

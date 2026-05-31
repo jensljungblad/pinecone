@@ -1,4 +1,4 @@
-<%= form_with(model: [:admin, post], html: { class: "box" }) do |form| %>
+<%= form_with(model: [:admin, post], html: { class: "box", enctype: "multipart/form-data" }) do |form| %>
   <% if post.errors.any? %>
     <div class="notification is-danger">
       <p class="mb-2"><strong><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</strong></p>
@@ -13,49 +13,16 @@
   <% end %>
 
   <div class="field">
-    <%= form.label :circle_ids, "Circles", class: "label" %>
-    <div class="control">
-      <%= form.collection_check_boxes :circle_ids, Circle.order(:name), :id, :name do |b| %>
-        <label class="checkbox mr-3">
-          <%= b.check_box %>
-          <span><%= b.text %></span>
-        </label>
-      <% end %>
-    </div>
-  </div>
-
-  <div class="field">
     <%= form.label :message, class: "label" %>
     <div class="control">
       <%= form.text_area :message, class: "input" %>
     </div>
   </div>
 
-  <%= form.fields_for :attachments do |attachment_fields| %>
-    <div class="field">
-      <% if attachment_fields.object.file.attached? %>
-        <div class="control">
-          <%= image_tag attachment_fields.object.file.variant(resize_to_fill: [150, 150]) %>
-        </div>
-      <% end %>
-
-      <div class="control">
-        <%= attachment_fields.check_box :_destroy %>
-        <%= attachment_fields.label :_destroy, "Remove" %>
-      </div>
-
-      <div class="control"><%= attachment_fields.index %></div>
-    </div>
-  <% end %>
-
-  <%= form.fields_for :attachments, Attachment.new do |attachment_fields| %>
-    <div class="field">
-      <%= attachment_fields.label :file, "Post Image", class: "label" %>
-      <div class="control">
-        <%= attachment_fields.file_field :file, class: "input" %>
-      </div>
-    </div>
-  <% end %>
+  <div class="field">
+    <%= form.label :attachments, "Photos", class: "label" %>
+    <%= render "attachments_editor", form: form, post: post %>
+  </div>
 
   <div class="field">
     <div class="control">

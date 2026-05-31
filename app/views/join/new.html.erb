@@ -1,6 +1,6 @@
-<p class="mb-3">Welcome! You've been invited to join <strong><%= @circle.name %></strong>.</p>
+<p class="mb-3">Welcome! You've been invited to a Pinecone.</p>
 
-<%= form_with model: @user, url: "/join/#{@circle.join_code}", method: :post do |form| %>
+<%= form_with model: @user, url: "/join/#{@account.join_code}", method: :post do |form| %>
   <% if @user.errors.any? %>
     <div class="message is-danger">
       <div class="message-body">

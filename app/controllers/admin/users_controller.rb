@@ -1,9 +1,8 @@
 class Admin::UsersController < AdminController
   before_action :set_user, only: %i[ edit update destroy ]
-  before_action :set_circle, only: :index
 
   def index
-    @users = (@circle ? @circle.users : User.all).order(name: :asc)
+    @users = User.all.order(name: :asc)
   end
 
   def edit
@@ -33,11 +32,7 @@ class Admin::UsersController < AdminController
     @user = User.find(params.expect(:id))
   end
 
-  def set_circle
-    @circle = Circle.find(params[:circle_id]) if params[:circle_id].present?
-  end
-
   def user_params
-    params.expect(user: [ { circle_ids: [] } ])
+    params.expect(user: [])
   end
 end

@@ -1,9 +1,8 @@
 class Admin::PostsController < AdminController
   before_action :set_post, only: %i[ edit update destroy ]
-  before_action :set_circle, only: :index
 
   def index
-    @posts = (@circle ? @circle.posts : Post.all).order(created_at: :desc)
+    @posts = Post.order(created_at: :desc)
   end
 
   def new
@@ -49,11 +48,7 @@ class Admin::PostsController < AdminController
     @post = Post.find(params.expect(:id))
   end
 
-  def set_circle
-    @circle = Circle.find(params[:circle_id]) if params[:circle_id].present?
-  end
-
   def post_params
-    params.expect(post: [ :message, { circle_ids: [], attachments_attributes: [ [ :id, :file, :_destroy ] ] } ])
+    params.expect(post: [ :message, { attachments_attributes: [ [ :id, :file, :position, :_destroy ] ] } ])
   end
 end

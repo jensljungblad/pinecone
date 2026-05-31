@@ -5,18 +5,18 @@ class ReactionsController < ApplicationController
 
   def create
     @post.reactions.find_or_create_by!(user: current_user)
-    redirect_back_or_to posts_path
+    redirect_back_or_to posts_path, status: :see_other
   end
 
   def destroy
     @post.reactions.where(user: current_user).destroy_all
-    redirect_back_or_to posts_path
+    redirect_back_or_to posts_path, status: :see_other
   end
 
   private
 
   def set_post
-    @post = Post.visible_to(current_user).find(params[:post_id])
+    @post = Post.find(params[:post_id])
   end
 
   def require_reactions_enabled

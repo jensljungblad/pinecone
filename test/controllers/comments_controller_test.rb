@@ -56,12 +56,6 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "404s when commenting on a post the user can't see" do
-    invisible = posts(:two)
-    post post_comments_path(invisible), params: { comment: { body: "hi" } }
-    assert_response :not_found
-  end
-
   test "redirects when comments are disabled" do
     @account.update!(enable_comments: false)
 

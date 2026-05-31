@@ -15,7 +15,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_03_020330) do
     t.datetime "created_at", null: false
     t.boolean "enable_comments", default: false, null: false
     t.boolean "enable_reactions", default: false, null: false
+    t.string "join_code", null: false
     t.datetime "updated_at", null: false
+    t.index ["join_code"], name: "index_accounts_on_join_code", unique: true
   end
 
   create_table "active_storage_attachments", force: :cascade do |t|
@@ -54,14 +56,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_03_020330) do
     t.index ["post_id"], name: "index_attachments_on_post_id"
   end
 
-  create_table "circles", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.string "join_code", null: false
-    t.string "name", null: false
-    t.datetime "updated_at", null: false
-    t.index ["join_code"], name: "index_circles_on_join_code", unique: true
-  end
-
   create_table "comments", force: :cascade do |t|
     t.text "body", null: false
     t.integer "commentable_id", null: false
@@ -72,16 +66,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_03_020330) do
     t.index ["commentable_type", "commentable_id", "created_at"], name: "index_comments_on_commentable_and_created_at"
     t.index ["commentable_type", "commentable_id"], name: "index_comments_on_commentable"
     t.index ["user_id"], name: "index_comments_on_user_id"
-  end
-
-  create_table "memberships", force: :cascade do |t|
-    t.integer "circle_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.integer "user_id", null: false
-    t.index ["circle_id"], name: "index_memberships_on_circle_id"
-    t.index ["user_id", "circle_id"], name: "index_memberships_on_user_id_and_circle_id", unique: true
-    t.index ["user_id"], name: "index_memberships_on_user_id"
   end
 
   create_table "posts", force: :cascade do |t|
@@ -101,17 +85,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_03_020330) do
     t.index ["user_id"], name: "index_reactions_on_user_id"
   end
 
-  create_table "shares", force: :cascade do |t|
-    t.integer "circle_id", null: false
-    t.datetime "created_at", null: false
-    t.integer "shareable_id", null: false
-    t.string "shareable_type", null: false
-    t.datetime "updated_at", null: false
-    t.index ["circle_id", "shareable_type", "shareable_id"], name: "index_shares_on_circle_and_shareable", unique: true
-    t.index ["circle_id"], name: "index_shares_on_circle_id"
-    t.index ["shareable_type", "shareable_id"], name: "index_shares_on_shareable"
-  end
-
   create_table "users", force: :cascade do |t|
     t.boolean "admin", default: false, null: false
     t.datetime "created_at", null: false
@@ -126,8 +99,5 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_03_020330) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "attachments", "posts"
   add_foreign_key "comments", "users"
-  add_foreign_key "memberships", "circles"
-  add_foreign_key "memberships", "users"
   add_foreign_key "reactions", "users"
-  add_foreign_key "shares", "circles"
 end

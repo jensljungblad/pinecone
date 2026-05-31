@@ -3,3 +3,4 @@
 default:
   enable_comments: false
   enable_reactions: false
+  join_code: AAAA-BBBB-CCCC

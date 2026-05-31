@@ -4,9 +4,6 @@
       <h1 class="title is-3"><%= post.message %></h1>
       <p class="subtitle is-6 has-text-grey">
         <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
-        <% if post.circles.empty? %>
-          · <span class="tag">Draft</span>
-        <% end %>
       </p>
     </header>
     <div>

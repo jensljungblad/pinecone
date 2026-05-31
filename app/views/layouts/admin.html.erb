@@ -18,6 +18,7 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
@@ -25,6 +26,8 @@
   </head>
 
   <body>
+    <%= render "shared/flash" %>
+
     <section class="section">
       <div class="container">
         <div class="columns">
@@ -34,25 +37,15 @@
               <ul class="menu-list">
                 <li><%= link_to "Posts", admin_posts_path %></li>
               </ul>
-              <p class="menu-label">Sharing</p>
-              <ul class="menu-list">
-                <li><%= link_to "Circles", admin_circles_path %></li>
-                <li><%= link_to "People", admin_users_path %></li>
-              </ul>
               <p class="menu-label">Account</p>
               <ul class="menu-list">
+                <li><%= link_to "People", admin_users_path %></li>
                 <li><%= link_to "Settings", edit_admin_account_path %></li>
               </ul>
             </nav>
           </aside>
 
           <main class="column">
-            <% if notice %>
-              <div class="notification is-primary">
-                <%= notice %>
-              </div>
-            <% end %>
-
             <%= yield %>
           </main>
         </div>

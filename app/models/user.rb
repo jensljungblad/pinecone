@@ -1,6 +1,4 @@
 class User < ApplicationRecord
-  has_many :memberships, dependent: :destroy
-  has_many :circles, through: :memberships
   has_many :reactions, dependent: :destroy
   has_many :comments, dependent: :destroy
 

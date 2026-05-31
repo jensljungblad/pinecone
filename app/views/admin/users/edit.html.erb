@@ -17,18 +17,6 @@
   <% end %>
 
   <div class="field">
-    <%= form.label :circle_ids, "Circles", class: "label" %>
-    <div class="control">
-      <%= form.collection_check_boxes :circle_ids, Circle.order(:name), :id, :name do |b| %>
-        <label class="checkbox mr-3">
-          <%= b.check_box %>
-          <span><%= b.text %></span>
-        </label>
-      <% end %>
-    </div>
-  </div>
-
-  <div class="field">
     <div class="control">
       <%= form.submit class: "button" %>
     </div>

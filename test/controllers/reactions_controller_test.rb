@@ -39,16 +39,6 @@ class ReactionsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "404s when reacting to a post the user can't see" do
-    @user.update!(password: "password")
-    post session_path, params: { username: @user.username, password: "password" }
-    invisible = posts(:two) # only shared with Friends; chandra is in Family
-
-    post post_reaction_path(invisible)
-    assert_response :not_found
-    assert_equal 0, invisible.reactions.count
-  end
-
   test "redirects when reactions are disabled" do
     @user.update!(password: "password")
     post session_path, params: { username: @user.username, password: "password" }
