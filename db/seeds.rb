@@ -8,13 +8,15 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+return unless Rails.env.development?
+
 Setup.new(
-  username: "jensljungblad",
-  name: "Jens Ljungblad",
+  username: "alicewren",
+  name: "Alice Wren",
   password: "password"
 ).save!
 
-User.create!(username: "chandracarney", name: "Chandra Carney", password: "password")
-User.create!(username: "linnealjungblad", name: "Linnea Ljungblad", password: "password")
-User.create!(username: "robinrundkvist", name: "Robin Rundkvist", password: "password")
-User.create!(username: "rickardolsson", name: "Rickard Olsson", password: "password")
+User.create!(username: "bensutton", name: "Ben Sutton", password: "password")
+User.create!(username: "claraholm", name: "Clara Holm", password: "password")
+User.create!(username: "dmitripark", name: "Dmitri Park", password: "password")
+User.create!(username: "evafalk", name: "Eva Falk", password: "password")
