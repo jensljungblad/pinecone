@@ -1,0 +1,86 @@
+require "test_helper"
+
+class PostsControllerTest < ActionDispatch::IntegrationTest
+  setup do
+    @account = accounts(:default)
+    @post = posts(:one)
+    sign_in_as users(:chandra)
+  end
+
+  test "requires sign in" do
+    delete session_path
+    get posts_path
+    assert_redirected_to new_session_path
+  end
+
+  test "feed shows every photo, uncropped, with dimensions" do
+    add_photo(@post, :landscape)
+    add_photo(@post, :portrait)
+
+    get posts_path
+
+    assert_response :success
+    assert_select "##{dom_id(@post)} img.photo", 2
+    assert_select "##{dom_id(@post)} img.photo[width='1200'][height='800']"
+    assert_select "##{dom_id(@post)} img.photo[width='600'][height='900']"
+  end
+
+  test "post page shows every photo and the header" do
+    3.times { add_photo(@post, :portrait) }
+
+    get post_path(@post)
+
+    assert_response :success
+    assert_select "img.photo", 3
+    assert_select ".photos__row--pair", 1
+    assert_select ".site-header__name", "Jens’s photos"
+    assert_select ".pill", "Private · shared with 1 person"
+  end
+
+  test "unanalyzed photos are square placeholders" do
+    attachment = add_photo(@post)
+    attachment.file.blob.update!(metadata: { identified: true })
+
+    get post_path(@post)
+
+    assert_select "img.photo--pending[width='1600'][height='1600']"
+  end
+
+  test "likes and comments are hidden when turned off" do
+    get post_path(@post)
+
+    assert_select ".like-button", 0
+    assert_select "#comments", 0
+    assert_select ".comment-link", 0
+  end
+
+  test "comments section with form when on" do
+    @account.update!(enable_comments: true)
+    Comment.create!(user: users(:jens), commentable: @post, body: "So pretty!")
+
+    get post_path(@post)
+
+    assert_select "#comments .comment", text: /So pretty!/
+    assert_select "#comments textarea[name=?]", "comment[body]"
+  end
+
+  test "likes show a count and who liked it when on" do
+    @account.update!(enable_reactions: true)
+    Reaction.create!(user: users(:jens), reactable: @post)
+
+    get post_path(@post)
+
+    assert_select ".like-button", text: /1 like/
+    assert_select ".reaction__people", "Jens liked this"
+  end
+
+  test "post page links to newer and older posts" do
+    posts(:one).update!(created_at: 2.days.ago)
+    posts(:two).update!(created_at: 1.day.ago)
+
+    get post_path(posts(:one))
+
+    assert_select ".post-nav__newer[href=?]", post_path(posts(:two))
+    assert_select ".post-nav__older", 0
+  end
+end

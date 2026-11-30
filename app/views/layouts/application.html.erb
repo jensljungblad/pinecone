@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html data-theme="light">
+<html lang="en">
   <head>
-    <title><%= content_for(:title) || "Pinecone" %></title>
+    <title><%= [ content_for(:title), site_name ].compact.join(" · ") %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Pinecone">
@@ -17,15 +17,41 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <%= yield %>
+  <body class="site">
+    <header class="site-header">
+      <div class="site-header__inner">
+        <%= link_to site_name, root_path, class: "site-header__name" %>
+        <nav class="site-header__nav" aria-label="Site">
+          <%= link_to "Posts", posts_path, aria: { current: ("page" if controller_name == "posts") } %>
+          <% if current_user&.admin? %>
+            <%= link_to "Manage site", admin_root_path %>
+          <% end %>
+        </nav>
+        <div class="site-header__meta">
+          <p class="pill"><%= shared_with_label %></p>
+          <% if current_user %>
+            <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
+          <% end %>
+        </div>
+      </div>
+    </header>
+
+    <% flash.each do |type, message| %>
+      <% next if message.blank? %>
+      <div class="flash" role="status" data-controller="notification" data-notification-delay-value="5000">
+        <p><%= message %></p>
+        <button type="button" class="flash__close" aria-label="Dismiss" data-action="notification#dismiss">×</button>
+      </div>
+    <% end %>
+
+    <main class="site-main">
+      <%= yield %>
+    </main>
   </body>
 </html>

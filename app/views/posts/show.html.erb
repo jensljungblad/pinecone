@@ -1,31 +1,42 @@
-<div class="section">
-  <div class="container is-max-tablet">
-    <article id="<%= dom_id @post %>" class="card mb-5">
-      <% if @post.attachments.first&.file&.attached? %>
-        <div class="card-image" style="overflow: hidden; max-height: 600px;">
-          <%= image_tag @post.attachments.first.file.variant(resize_to_fill: [1200, 1200]), style: "width: 100%; height: auto; display: block;" %>
-        </div>
-      <% end %>
+<% content_for :title, post_date(@post) %>
 
-      <div class="card-content">
-        <p class=""><%= @post.message %></p>
-        <p class="subtitle is-7 has-text-grey mb-3">
-          <%= @post.created_at.strftime("%B %-d, %Y at %H:%M") %>
-        </p>
-        <%= render "reaction_button", post: @post %>
-      </div>
-    </article>
+<article id="<%= dom_id @post %>" class="stack stack--tight">
+  <%= link_to "← All posts", posts_path, class: "back-link" %>
 
-    <% if current_account.enable_comments %>
-      <%= turbo_frame_tag dom_id(@post, :comments) do %>
-        <section id="comments" class="mt-5">
-          <h2 class="subtitle is-5">Comments</h2>
-          <%= render @post.comments %>
-          <%= render "comments/form", post: @post %>
-        </section>
-      <% end %>
-    <% end %>
+  <header class="post-header">
+    <h1 class="post-header__title"><%= post_date(@post) %></h1>
+    <p class="post-header__message"><%= @post.message %></p>
+  </header>
 
-    <%= link_to "Back", posts_path, class: "button mt-4" %>
+  <%= render "photos", post: @post, feed: false %>
+
+  <div class="post-actions">
+    <%= render "reaction_button", post: @post, detail: true %>
   </div>
-</div>
+
+  <% if current_account.enable_comments %>
+    <%= turbo_frame_tag dom_id(@post, :comments) do %>
+      <section id="comments" class="comments">
+        <h2 class="comments__title">Comments</h2>
+        <%= render @post.comments %>
+        <%= render "comments/form", post: @post %>
+      </section>
+    <% end %>
+  <% end %>
+
+  <% newer, older = @post.newer, @post.older %>
+  <% if newer || older %>
+    <nav class="post-nav" aria-label="More posts">
+      <% if newer %>
+        <%= link_to newer, class: "post-nav__newer" do %>
+          <span>← Newer</span><b><%= post_date(newer) %></b>
+        <% end %>
+      <% end %>
+      <% if older %>
+        <%= link_to older, class: "post-nav__older" do %>
+          <span>Older →</span><b><%= post_date(older) %></b>
+        <% end %>
+      <% end %>
+    </nav>
+  <% end %>
+</article>

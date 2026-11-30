@@ -1,0 +1,14 @@
+<%# Post layout: landscape photos full width, portrait photos in pairs.
+    In the feed on narrow screens, the same photos become a swipeable strip. %>
+<% rows = post.photo_rows %>
+<% if rows.any? %>
+  <div class="photos <%= "photos--feed" if feed %>" style="--strip-ratio: <%= [ post.photos.first.aspect_ratio, 0.8 ].max.round(4) %>">
+    <% rows.each do |row| %>
+      <div class="photos__row <%= "photos__row--pair" if row.size == 2 %> <%= "photos__row--portrait" if row.size == 1 && row.first.portrait? %>">
+        <% row.each do |photo| %>
+          <%= photo_tag photo, lazy: feed %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

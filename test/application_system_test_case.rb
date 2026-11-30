@@ -1,5 +1,21 @@
 require "test_helper"
 
+Capybara.enable_aria_label = true
+
+# Capybara 3.40 clears storage with Storage.clearDataForOrigin(origin: "*"),
+# which Chrome 158+ rejects. Clear cookies instead until a fixed Capybara ships
+# (teamcapybara/capybara#2865).
+module ChromeStorageClearFix
+  def execute_cdp(command, **params)
+    if command == "Storage.clearDataForOrigin" && params[:origin] == "*"
+      super("Network.clearBrowserCookies")
+    else
+      super
+    end
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageClearFix)
+
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
 end

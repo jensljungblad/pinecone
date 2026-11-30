@@ -1,0 +1,10 @@
+<article id="<%= dom_id post %>" class="feed-post">
+  <p class="eyebrow"><%= link_to post_date(post), post %></p>
+  <p class="feed-post__message"><%= post.message %></p>
+  <%= render "photos", post: post, feed: true %>
+  <div class="post-actions">
+    <%= render "reaction_button", post: post, detail: false %>
+    <%= render "comment_link", post: post %>
+    <%= link_to "Open post →", post, class: "post-actions__open" %>
+  </div>
+</article>

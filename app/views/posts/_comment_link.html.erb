@@ -1,10 +1,6 @@
 <% if current_account.enable_comments %>
-  <%= link_to post_path(post, anchor: "comments"), class: "button is-small" do %>
-    <span class="icon">
-      <i class="fa-regular fa-comment"></i>
-    </span>
-    <% if post.comments.any? %>
-      <span><%= post.comments.size %></span>
-    <% end %>
+  <%= link_to post_path(post, anchor: "comments"), class: "comment-link" do %>
+    <%= icon :comment %>
+    <span><%= post.comments.size %><span class="visually-hidden"> comments</span></span>
   <% end %>
 <% end %>

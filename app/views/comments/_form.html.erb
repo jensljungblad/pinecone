@@ -1,13 +1,7 @@
-<%= form_with(model: [ post, Comment.new ], local: true, class: "box") do |f| %>
-  <div class="field">
-    <%= f.label :body, "Add a comment", class: "label has-text-weight-normal" %>
-    <div class="control">
-      <%= f.text_area :body, class: "textarea", rows: 3, required: true %>
-    </div>
-  </div>
-  <div class="field">
-    <div class="control">
-      <%= f.submit "Comment", class: "button" %>
-    </div>
+<%= form_with(model: [ post, Comment.new ], local: true, class: "comment-form") do |f| %>
+  <%= f.label :body, "Write a comment", class: "comment-form__label" %>
+  <div class="comment-form__row">
+    <%= f.text_area :body, rows: 2, required: true, class: "input" %>
+    <%= f.submit "Send", class: "button" %>
   </div>
 <% end %>
