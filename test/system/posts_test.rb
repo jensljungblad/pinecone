@@ -14,7 +14,8 @@ class PostsTest < ApplicationSystemTestCase
     sign_in
 
     within "##{dom_id(@post)}" do
-      assert_selector "img.photo", count: 2
+      assert_selector "img.photo", count: 1
+      assert_link "+1 more"
       click_on "Like"
       assert_button "Unlike"
     end

@@ -8,7 +8,7 @@
     <p class="post-header__message"><%= @post.message %></p>
   </header>
 
-  <%= render "photos", post: @post, feed: false %>
+  <%= render "photos", post: @post %>
 
   <div class="post-actions">
     <%= render "reaction_button", post: @post, detail: true %>

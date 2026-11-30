@@ -4,12 +4,12 @@ module PostsHelper
     post.created_at.strftime(format)
   end
 
-  def photo_tag(photo, lazy: false, **options)
+  def photo_tag(photo, lazy: false, extra_class: nil)
     width, height = photo.display_dimensions
     image_tag photo.display_variant,
               width: width, height: height, alt: "", loading: (lazy ? "lazy" : "eager"),
-              class: class_names("photo", "photo--pending" => !photo.dimensions?),
-              style: "--ratio: #{width} / #{height}; --ar: #{photo.aspect_ratio.round(4)}", **options
+              class: class_names("photo", extra_class, "photo--pending" => !photo.dimensions?),
+              style: "--ratio: #{width} / #{height}; --ar: #{photo.aspect_ratio.round(4)}"
   end
 
   # "Ben, Clara and 7 others liked this"

@@ -142,19 +142,36 @@
 .photos__row--portrait { justify-content: center; }
 .photos__row--portrait .photo { width: min(100%, calc(80vh * var(--ar))); }
 
+/* Feed: a preview of each post (DESIGN.md, "Scrolling a feed"). */
+
+.feed-photos__preview { position: relative; display: flex; gap: 10px; }
+.feed-photos__preview--pair .photo { flex: 1 1 0; }
+.feed-photos__preview--portrait { justify-content: center; }
+.feed-photos__preview--portrait .photo { width: min(100%, calc(80vh * var(--ar))); }
+.site .feed-photos__extra { display: none; }
+
+.site .feed-photos__more {
+  position: absolute; right: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  font-size: 15px; font-weight: 600; color: var(--paper);
+  background: var(--forest); border-radius: 999px;
+}
+.site .feed-photos__more:hover { color: var(--amber); }
+
 @media (max-width: 640px) {
-  /* Feed on a phone: one photo at a time, swipe sideways for the next. Every
+  /* On a phone: every photo, one at a time, swipe sideways for the next. Every
      slide takes the first photo's shape (tall ones capped at 4:5); photos of
      other shapes are letterboxed rather than cropped. */
-  .photos--feed {
-    flex-direction: row; align-items: center; gap: 8px;
+  .feed-photos {
+    display: flex; gap: 8px;
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin: 0 -24px; padding: 0 24px; scroll-padding: 0 24px;
   }
-  .photos--feed::-webkit-scrollbar { display: none; }
-  .photos--feed .photos__row { display: contents; }
-  .site .photos--feed .photo {
-    flex: 0 0 100%; width: 100%; max-height: none;
+  .feed-photos::-webkit-scrollbar { display: none; }
+  .feed-photos__preview { display: contents; }
+  .site .feed-photos__more { display: none; }
+  .site .feed-photos .photo {
+    display: block; flex: 0 0 100%; width: 100%;
     aspect-ratio: var(--strip-ratio); object-fit: contain; scroll-snap-align: start;
   }
 }

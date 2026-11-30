@@ -1,0 +1,22 @@
+<%# The feed shows a preview, never all photos (DESIGN.md, "Scrolling a feed").
+    Wide screens: the preview photos plus "+N more". Narrow screens: every
+    photo as a swipeable strip, shaped like the first photo (capped at 4:5). %>
+<% photos = post.photos %>
+<% if photos.any? %>
+  <% preview = post.preview_photos %>
+  <% more = photos.size - preview.size %>
+  <div class="feed-photos" style="--strip-ratio: <%= [ photos.first.aspect_ratio, 0.8 ].max.round(4) %>">
+    <div class="feed-photos__preview <%= "feed-photos__preview--pair" if preview.size == 2 %> <%= "feed-photos__preview--portrait" if preview.size == 1 && preview.first.portrait? %>">
+      <% preview.each do |photo| %>
+        <%= photo_tag photo, lazy: true %>
+      <% end %>
+      <% if more.positive? %>
+        <%= link_to "+#{more} more", post, class: "feed-photos__more",
+                    aria: { label: "#{pluralize(more, "more photo")} in this post" } %>
+      <% end %>
+    </div>
+    <% (photos - preview).each do |photo| %>
+      <%= photo_tag photo, lazy: true, extra_class: "feed-photos__extra" %>
+    <% end %>
+  </div>
+<% end %>

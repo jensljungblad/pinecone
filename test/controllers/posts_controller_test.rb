@@ -13,16 +13,27 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_session_path
   end
 
-  test "feed shows every photo, uncropped, with dimensions" do
+  test "feed previews the first photo with dimensions and links to the rest" do
     add_photo(@post, :landscape)
+    add_photo(@post, :portrait)
     add_photo(@post, :portrait)
 
     get posts_path
 
     assert_response :success
-    assert_select "##{dom_id(@post)} img.photo", 2
-    assert_select "##{dom_id(@post)} img.photo[width='1200'][height='800']"
-    assert_select "##{dom_id(@post)} img.photo[width='600'][height='900']"
+    assert_select "##{dom_id(@post)} .feed-photos__preview img.photo[width='1200'][height='800']", 1
+    assert_select "##{dom_id(@post)} img.feed-photos__extra", 2
+    assert_select "##{dom_id(@post)} .feed-photos__more", "+2 more"
+  end
+
+  test "feed previews two portraits side by side" do
+    add_photo(@post, :portrait)
+    add_photo(@post, :portrait)
+
+    get posts_path
+
+    assert_select "##{dom_id(@post)} .feed-photos__preview--pair img.photo", 2
+    assert_select "##{dom_id(@post)} .feed-photos__more", 0
   end
 
   test "post page shows every photo and the header" do

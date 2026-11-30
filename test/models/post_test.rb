@@ -20,6 +20,21 @@ class PostTest < ActiveSupport::TestCase
     assert_equal [ [ portrait ], [ landscape ], [ next_portrait ] ], post.reload.photo_rows
   end
 
+  test "preview is the first photo, or the first two when both are portrait" do
+    post = posts(:one)
+    portrait_a = add_photo(post, :portrait)
+    portrait_b = add_photo(post, :portrait)
+    add_photo(post, :landscape)
+    assert_equal [ portrait_a, portrait_b ], post.reload.preview_photos
+
+    other = posts(:two)
+    landscape = add_photo(other, :landscape)
+    add_photo(other, :portrait)
+    assert_equal [ landscape ], other.reload.preview_photos
+
+    assert_equal [], Post.new.preview_photos
+  end
+
   test "newer and older" do
     older = posts(:one)
     newer = posts(:two)
