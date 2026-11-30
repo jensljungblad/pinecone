@@ -7,7 +7,7 @@ class Admin::AccountsController < AdminController
   def update
     respond_to do |format|
       if @account.update(account_params)
-        format.html { redirect_to edit_admin_account_path, notice: "Settings were successfully updated.", status: :see_other }
+        format.html { redirect_to edit_admin_account_path, notice: "Settings saved.", status: :see_other }
       else
         format.html { render :edit, status: :unprocessable_entity }
       end

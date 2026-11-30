@@ -1,55 +1,33 @@
-<p class="mb-3">Welcome to Pinecone. Create your admin account and configure settings to get going.</p>
+<% content_for :title, "Set up" %>
 
-<%= form_with model: @setup, url: setup_path do |form| %>
-  <% if @setup.errors.any? %>
-    <div class="message is-danger">
-      <div class="message-body">
-        <strong><%= pluralize(@setup.errors.count, "error") %> prohibited setup from completing:</strong>
-        <ul>
-          <% @setup.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
+<div class="auth-card">
+  <div class="auth-card__intro">
+    <h1 class="auth-card__title">Welcome to Pinecone</h1>
+    <p>Create your account to start sharing photos with friends and family.</p>
+  </div>
+
+  <%= form_with model: @setup, url: setup_path, class: "form" do |form| %>
+    <%= render "shared/errors", record: @setup %>
+    <div class="field">
+      <%= form.label :name, "Your name", class: "field__label" %>
+      <%= form.text_field :name, class: "input", autocomplete: "name", required: true %>
     </div>
+    <div class="field">
+      <%= form.label :username, class: "field__label" %>
+      <%= form.text_field :username, class: "input", autocomplete: "username", autocapitalize: "none", pattern: "[a-zA-Z0-9]+", required: true %>
+      <p class="field__hint">Letters and numbers only.</p>
+    </div>
+    <div class="field">
+      <%= form.label :password, class: "field__label" %>
+      <%= form.password_field :password, class: "input", autocomplete: "new-password", minlength: 8, required: true %>
+      <p class="field__hint">At least 8 characters.</p>
+    </div>
+    <div>
+      <%= render "shared/checkbox_row", form: form, field: :enable_comments, label: "Allow comments",
+                 hint: "People can write comments under your posts." %>
+      <%= render "shared/checkbox_row", form: form, field: :enable_reactions, label: "Allow likes",
+                 hint: "People can like your posts with a heart." %>
+    </div>
+    <%= form.submit "Get started", class: "button button--block" %>
   <% end %>
-
-  <div class="field">
-    <%= form.label :username, class: 'label has-text-weight-normal' %>
-    <%= form.text_field :username, class: 'input', autocomplete: 'username', pattern: '[a-zA-Z0-9]+' %>
-  </div>
-
-  <div class="field">
-    <%= form.label :password, class: 'label has-text-weight-normal' %>
-    <%= form.password_field :password, class: 'input' %>
-  </div>
-
-  <div class="field">
-    <%= form.label :name, "Full name", class: 'label has-text-weight-normal' %>
-    <%= form.text_field :name, class: 'input' %>
-  </div>
-
-  <div class="field mt-5">
-    <div class="control">
-      <label class="checkbox">
-        <%= form.checkbox :enable_comments %>
-        <span>Enable comments</span>
-      </label>
-    </div>
-  </div>
-
-  <div class="field">
-    <div class="control">
-      <label class="checkbox">
-        <%= form.checkbox :enable_reactions %>
-        <span>Enable reactions</span>
-      </label>
-    </div>
-  </div>
-
-  <div class="field mt-5">
-    <div class="control">
-      <%= form.submit "Get started", class: 'button is-fullwidth' %>
-    </div>
-  </div>
-<% end %>
+</div>

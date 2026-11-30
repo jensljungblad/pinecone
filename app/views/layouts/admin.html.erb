@@ -1,55 +1,30 @@
 <!DOCTYPE html>
-<html data-theme="light">
+<html lang="en">
   <head>
-    <title><%= content_for(:title) || "Pinecone" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Pinecone">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-
-    <%= yield :head %>
-
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= javascript_importmap_tags %>
+    <%= render "layouts/head" %>
   </head>
 
-  <body>
-    <%= render "shared/flash" %>
-
-    <section class="section">
-      <div class="container">
-        <div class="columns">
-          <aside class="column is-3">
-            <nav class="menu">
-              <p class="menu-label">Content</p>
-              <ul class="menu-list">
-                <li><%= link_to "Posts", admin_posts_path %></li>
-              </ul>
-              <p class="menu-label">Account</p>
-              <ul class="menu-list">
-                <li><%= link_to "People", admin_users_path %></li>
-                <li><%= link_to "Settings", edit_admin_account_path %></li>
-              </ul>
-            </nav>
-          </aside>
-
-          <main class="column">
-            <%= yield %>
-          </main>
-        </div>
+  <body class="site admin">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__site">
+        <p class="admin-sidebar__name"><%= site_name %></p>
+        <p class="admin-sidebar__host"><%= request.host %></p>
       </div>
-    </section>
+      <%= link_to new_admin_post_path, class: "admin-sidebar__new" do %>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        New post
+      <% end %>
+      <nav class="admin-sidebar__nav" aria-label="Manage site">
+        <%= link_to "Posts", admin_posts_path, aria: { current: ("page" if controller_name == "posts" && action_name == "index") } %>
+        <%= link_to "People", admin_users_path, aria: { current: ("page" if controller_name == "users") } %>
+        <%= link_to "Settings", edit_admin_account_path, aria: { current: ("page" if controller_name == "accounts") } %>
+      </nav>
+      <%= link_to "View my site →", root_path, class: "admin-sidebar__view" %>
+    </aside>
+
+    <main class="admin-main">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
   </body>
 </html>

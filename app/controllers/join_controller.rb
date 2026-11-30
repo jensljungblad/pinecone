@@ -7,10 +7,14 @@ class JoinController < ApplicationController
   end
 
   def create
-    @user = User.create!(user_params)
-    session[:user_id] = @user.id
+    @user = User.new(user_params)
 
-    redirect_to posts_path, notice: "Welcome!"
+    if @user.save
+      session[:user_id] = @user.id
+      redirect_to posts_path, notice: "Welcome!"
+    else
+      render :new, status: :unprocessable_entity
+    end
   end
 
   private

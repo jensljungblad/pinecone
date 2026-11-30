@@ -1,3 +1,10 @@
 <% content_for :title, "New post" %>
 
-<%= render "form", post: @post %>
+<div class="admin-page">
+  <header class="admin-page__header">
+    <h1>New post</h1>
+    <p>It shows up on your site for the people you’ve shared with.</p>
+  </header>
+
+  <%= render "form", post: @post %>
+</div>

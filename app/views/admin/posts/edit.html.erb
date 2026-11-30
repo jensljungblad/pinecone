@@ -1,3 +1,13 @@
-<% content_for :title, "Editing post" %>
+<% content_for :title, "Edit post" %>
 
-<%= render "form", post: @post %>
+<div class="admin-page">
+  <header class="admin-page__header">
+    <h1>Edit post</h1>
+    <p>Posted <%= friendly_date(@post.created_at) %>.</p>
+  </header>
+
+  <%= render "form", post: @post %>
+
+  <%= button_to "Delete post", admin_post_path(@post), method: :delete,
+                class: "danger-link", form: { data: { turbo_confirm: "Delete this post? This can’t be undone." } } %>
+</div>

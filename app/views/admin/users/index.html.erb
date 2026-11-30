@@ -1,34 +1,60 @@
 <% content_for :title, "People" %>
 
-<section class="mb-5">
-  <div class="level">
-    <div class="level-left">
-      <div class="level-item">
-        <h1 class="subtitle is-4">People</h1>
-      </div>
-    </div>
-  </div>
-</section>
+<div class="admin-page">
+  <header class="admin-page__header">
+    <h1>People</h1>
+    <p>Everyone you share your site with.</p>
+  </header>
 
-<div class="table-container">
-  <table class="table is-fullwidth is-hoverable">
-    <thead>
-      <tr>
-        <th>Name</th>
-        <th>Created</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @users.each do |user| %>
-        <tr>
-          <td><%= user.name %></td>
-          <td><%= user.created_at.strftime('%B %d, %Y') %></td>
-          <td>
-            <%= link_to 'Edit', edit_admin_user_path(user), class: 'button is-small' %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
+  <section class="card form" aria-labelledby="invite-link-title">
+    <div>
+      <h2 id="invite-link-title" class="card__title">Invite link</h2>
+      <p class="card__intro">Anyone with this link can join your site. Send it by text or email to the people you want here.</p>
+    </div>
+    <% link = join_url(join_code: current_account.join_code) %>
+    <div class="invite-link" data-controller="clipboard" data-clipboard-text-value="<%= link %>">
+      <label class="field invite-link__field">
+        <span class="field__label field__label--small">Link</span>
+        <input type="text" readonly value="<%= link %>" class="input" onclick="this.select()">
+      </label>
+      <button type="button" class="button" data-action="clipboard#copy">Copy link</button>
+      <%= button_to "Make a new link", admin_invite_link_path, class: "button button--secondary",
+                    form: { data: { turbo_confirm: "Make a new link? The current link will stop working." } } %>
+    </div>
+    <p class="field__hint">Making a new link stops the old one from working. People who already joined keep their access.</p>
+  </section>
+
+  <% if @users.any? %>
+    <div class="admin-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Joined</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @users.each do |user| %>
+            <tr id="<%= dom_id user %>">
+              <td>
+                <span class="person">
+                  <span class="avatar" style="--avatar: <%= avatar_color(user) %>" aria-hidden="true"></span>
+                  <b><%= user.name %></b>
+                </span>
+              </td>
+              <td class="admin-table__muted"><%= user.created_at.strftime("%b %Y") %></td>
+              <td class="admin-table__actions">
+                <%= button_to "Remove", admin_user_path(user), method: :delete,
+                              class: "danger-link", aria: { label: "Remove #{user.name}" },
+                              form: { data: { turbo_confirm: "Remove #{user.name}? They’ll be signed out and can’t see your site anymore." } } %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="card empty-card"><p>Nobody has joined yet. Send them the invite link above.</p></div>
+  <% end %>
 </div>
