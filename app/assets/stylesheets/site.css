@@ -125,7 +125,7 @@
 }
 
 .post-stats { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--ink-soft); }
-.post-stats__item { display: inline-flex; align-items: center; gap: 6px; }
+.site .post-stats__item { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink-soft); }
 .site .post-stats__open { margin-left: auto; font-weight: 600; color: var(--amber-text); }
 
 /* Photos: never cropped (DESIGN.md, "Photos"). Width and height attributes
@@ -171,6 +171,11 @@
 }
 .site .like-button:hover { border-color: var(--input-border); }
 .site .like-button--liked svg { fill: var(--like); stroke: var(--like); }
+.site .like-button--compact {
+  font-size: 14px; gap: 6px; padding: 0 12px; margin: 0 0 0 -12px;
+  background: transparent; border: none;
+}
+.site .like-button--compact:hover { background: var(--paper-2); }
 
 .site .comment-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink-soft); }
 
@@ -212,4 +217,8 @@
 @media (max-width: 640px) {
   .site-main { padding: 24px 24px 48px; }
   .site-header__meta .pill { display: none; }
+  /* Name and sign out on the first row, links on the second. */
+  .site-header__inner { padding: 12px 24px 4px; gap: 0 16px; }
+  .site-header__nav { order: 3; width: 100%; }
+  .site-header__meta { margin-left: auto; }
 }

@@ -10,7 +10,9 @@ class Post < ApplicationRecord
   scope :newest_first, -> { order(created_at: :desc, id: :desc) }
 
   def reacted_by?(user)
-    reactions.exists?(user: user)
+    return false unless user
+
+    reactions.loaded? ? reactions.any? { |reaction| reaction.user_id == user.id } : reactions.exists?(user: user)
   end
 
   def newer

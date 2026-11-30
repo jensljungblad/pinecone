@@ -67,6 +67,16 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select "img.photo--pending[width='1600'][height='1600']"
   end
 
+  test "feed has like buttons when likes are on" do
+    @account.update!(enable_reactions: true)
+    Reaction.create!(user: users(:chandra), reactable: @post)
+
+    get posts_path
+
+    assert_select "##{dom_id(@post)} .like-button[aria-pressed='true']", text: "1 like"
+    assert_select "##{dom_id(posts(:two))} .like-button[aria-pressed='false']", text: "0 likes"
+  end
+
   test "likes and comments are hidden when turned off" do
     get post_path(@post)
 
