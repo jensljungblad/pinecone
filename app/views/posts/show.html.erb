@@ -1,18 +1,15 @@
-<% content_for :title, post_date(@post) %>
+<% content_for :title, friendly_date(@post.created_at) %>
 
 <article id="<%= dom_id @post %>" class="stack stack--tight">
   <%= link_to "← All posts", posts_path, class: "back-link" %>
 
-  <header class="post-header">
-    <h1 class="post-header__title"><%= post_date(@post) %></h1>
-    <p class="post-header__message"><%= @post.message %></p>
-  </header>
+  <h1 class="eyebrow eyebrow--large"><%= friendly_date(@post.created_at) %></h1>
 
   <%= render "photos", post: @post %>
 
-  <div class="post-actions">
-    <%= render "reaction_button", post: @post, detail: true %>
-  </div>
+  <p class="post-message post-message--large"><%= @post.message %></p>
+
+  <%= render "reaction_button", post: @post %>
 
   <% if current_account.enable_comments %>
     <%= turbo_frame_tag dom_id(@post, :comments) do %>
@@ -29,12 +26,12 @@
     <nav class="post-nav" aria-label="More posts">
       <% if newer %>
         <%= link_to newer, class: "post-nav__newer" do %>
-          <span>← Newer</span><b><%= post_date(newer) %></b>
+          <span>← Newer</span><b><%= friendly_date(newer.created_at) %></b>
         <% end %>
       <% end %>
       <% if older %>
         <%= link_to older, class: "post-nav__older" do %>
-          <span>Older →</span><b><%= post_date(older) %></b>
+          <span>Older →</span><b><%= friendly_date(older.created_at) %></b>
         <% end %>
       <% end %>
     </nav>

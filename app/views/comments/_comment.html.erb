@@ -1,8 +1,9 @@
 <article id="<%= dom_id comment %>" class="comment">
+  <span class="avatar" style="--avatar: <%= avatar_color(comment.user) %>" aria-hidden="true"></span>
   <div class="comment__body">
     <p class="comment__meta">
       <b><%= comment.user.name %></b>
-      <time datetime="<%= comment.created_at.iso8601 %>"><%= time_ago_in_words(comment.created_at) %> ago</time>
+      <time datetime="<%= comment.created_at.iso8601 %>" title="<%= l comment.created_at, format: :long %>"><%= short_time_ago(comment.created_at) %></time>
     </p>
     <%= simple_format comment.body, class: "comment__text" %>
   </div>
@@ -11,7 +12,7 @@
     <%= button_to "Delete",
                   post_comment_path(comment.commentable, comment),
                   method: :delete,
-                  class: "link-button",
+                  class: "link-button comment__delete",
                   form: { data: { turbo_confirm: "Delete this comment?" } } %>
   <% end %>
 </article>

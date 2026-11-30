@@ -1,7 +1,30 @@
 module PostsHelper
-  def post_date(post)
-    format = post.created_at.year == Time.current.year ? "%B %-d" : "%B %-d, %Y"
-    post.created_at.strftime(format)
+  AVATAR_COLORS = %w[ #D9A9A0 #3F6B5C #C98B4B #6E8FA8 #A9B58C #9C5C52 ].freeze
+
+  # "Today", "Thursday" within the last week, otherwise "Oct 14" (or
+  # "Oct 14, 2025" in another year).
+  def friendly_date(time)
+    date = time.to_date
+    if date == Date.current then "Today"
+    elsif date > 7.days.ago.to_date then date.strftime("%A")
+    elsif date.year == Date.current.year then date.strftime("%b %-d")
+    else date.strftime("%b %-d, %Y")
+    end
+  end
+
+  # "45m", "2h", "3d", then a date.
+  def short_time_ago(time)
+    seconds = Time.current - time
+    if seconds < 1.minute then "now"
+    elsif seconds < 1.hour then "#{(seconds / 1.minute).floor}m"
+    elsif seconds < 1.day then "#{(seconds / 1.hour).floor}h"
+    elsif seconds < 7.days then "#{(seconds / 1.day).floor}d"
+    else friendly_date(time)
+    end
+  end
+
+  def avatar_color(user)
+    AVATAR_COLORS[user.id % AVATAR_COLORS.size]
   end
 
   def photo_tag(photo, lazy: false, extra_class: nil)

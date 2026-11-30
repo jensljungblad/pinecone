@@ -1,8 +1,0 @@
-<% if current_account.enable_comments %>
-  <% count = post.comments.size %>
-  <%= link_to post_path(post, anchor: "comments"), class: "comment-link",
-              aria: { label: count.positive? ? pluralize(count, "comment") : "Comment" } do %>
-    <%= icon :comment %>
-    <% if count.positive? %><span><%= count %></span><% end %>
-  <% end %>
-<% end %>

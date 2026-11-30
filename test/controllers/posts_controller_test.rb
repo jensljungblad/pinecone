@@ -21,8 +21,8 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     get posts_path
 
     assert_response :success
-    assert_select "##{dom_id(@post)} .feed-photos__preview img.photo[width='1200'][height='800']", 1
-    assert_select "##{dom_id(@post)} img.feed-photos__extra", 2
+    assert_select "##{dom_id(@post)} img.photo", 1
+    assert_select "##{dom_id(@post)} img.photo[width='1200'][height='800']"
     assert_select "##{dom_id(@post)} .feed-photos__more", "+2 more"
   end
 
@@ -32,8 +32,18 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     get posts_path
 
-    assert_select "##{dom_id(@post)} .feed-photos__preview--pair img.photo", 2
+    assert_select "##{dom_id(@post)} .feed-photos--pair img.photo", 2
     assert_select "##{dom_id(@post)} .feed-photos__more", 0
+  end
+
+  test "caption comes after the photos" do
+    add_photo(@post, :landscape)
+
+    get posts_path
+    assert_select "##{dom_id(@post)} .feed-photos + .post-message", "First post"
+
+    get post_path(@post)
+    assert_select ".photos + .post-message", "First post"
   end
 
   test "post page shows every photo and the header" do
@@ -81,8 +91,8 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     get post_path(@post)
 
-    assert_select ".like-button", text: /1 like/
-    assert_select ".reaction__people", "Jens liked this"
+    assert_select ".like-button", text: "1 like"
+    assert_select ".post-actions__people", "Jens liked this"
   end
 
   test "post page links to newer and older posts" do

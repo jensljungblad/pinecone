@@ -1,10 +1,14 @@
 <article id="<%= dom_id post %>" class="feed-post">
-  <p class="eyebrow"><%= link_to post_date(post), post %></p>
-  <p class="feed-post__message"><%= post.message %></p>
+  <p class="eyebrow"><%= link_to friendly_date(post.created_at), post %></p>
   <%= render "feed_photos", post: post %>
-  <div class="post-actions">
-    <%= render "reaction_button", post: post, detail: false %>
-    <%= render "comment_link", post: post %>
-    <%= link_to "Open post →", post, class: "post-actions__open" %>
+  <p class="post-message"><%= post.message %></p>
+  <div class="post-stats">
+    <% if current_account.enable_reactions %>
+      <span class="post-stats__item"><%= icon :heart, size: 18 %><%= post.reactions.size %><span class="visually-hidden"> likes</span></span>
+    <% end %>
+    <% if current_account.enable_comments %>
+      <span class="post-stats__item"><%= icon :comment, size: 18 %><%= post.comments.size %><span class="visually-hidden"> comments</span></span>
+    <% end %>
+    <%= link_to "Open post →", post, class: "post-stats__open" %>
   </div>
 </article>
