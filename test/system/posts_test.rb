@@ -21,6 +21,7 @@ class PostsTest < ApplicationSystemTestCase
       assert_link "+1 more"
       click_on "0 likes"
       assert_selector ".like-button[aria-pressed='true']", text: "1"
+      assert_selector ".post-stats__people", text: "Chandra"
     end
   end
 

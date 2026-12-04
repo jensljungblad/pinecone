@@ -18,4 +18,17 @@ class PostsHelperTest < ActionView::TestCase
       assert_equal "Oct 14", short_time_ago(Time.zone.local(2026, 10, 14))
     end
   end
+
+  test "liked_by_names lists the first two, in the order they liked" do
+    post = posts(:one)
+    assert_nil liked_by_names(post)
+
+    Reaction.create!(user: users(:chandra), reactable: post, created_at: 2.hours.ago)
+    Reaction.create!(user: users(:jens), reactable: post, created_at: 1.hour.ago)
+    assert_equal "Chandra and Jens", liked_by_names(post.reload)
+    assert_equal "Chandra and Jens liked this", liked_by_sentence(post)
+
+    3.times { |i| Reaction.create!(user: User.create!(username: "u#{i}", name: "User #{i}"), reactable: post) }
+    assert_equal "Chandra, Jens and 3 others", liked_by_names(post.reload)
+  end
 end

@@ -3,14 +3,7 @@
   <%= render "feed_photos", post: post %>
   <p class="post-message"><%= post.message %></p>
   <div class="post-stats">
-    <% if current_account.enable_reactions %>
-      <%= render "feed_like_button", post: post %>
-    <% end %>
-    <% if current_account.enable_comments %>
-      <%= link_to post_path(post, anchor: "comments"), class: "post-stats__item" do %>
-        <%= icon :comment, size: 18 %><%= post.comments.size %><span class="visually-hidden"> comments</span>
-      <% end %>
-    <% end %>
+    <%= render "feed_stats", post: post %>
     <%= link_to "Open post →", post, class: "post-stats__open" %>
   </div>
 </article>

@@ -126,6 +126,8 @@
 
 .post-stats { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--ink-soft); }
 .site .post-stats__item { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink-soft); }
+.post-stats__group { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
+.post-stats__people { font-size: 14px; color: var(--ink-soft); }
 .site .post-stats__open { margin-left: auto; font-weight: 600; color: var(--amber-text); }
 
 /* Photos: never cropped (DESIGN.md, "Photos"). Width and height attributes

@@ -76,6 +76,8 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "##{dom_id(@post)} .like-button[aria-pressed='true']", text: "1 like"
     assert_select "##{dom_id(posts(:two))} .like-button[aria-pressed='false']", text: "0 likes"
+    assert_select "##{dom_id(@post)} .post-stats__people", text: "Liked by Chandra"
+    assert_select "##{dom_id(posts(:two))} .post-stats__people", 0
   end
 
   test "the owner sees Manage site in the header" do

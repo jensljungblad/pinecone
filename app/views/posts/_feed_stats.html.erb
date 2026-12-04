@@ -1,0 +1,21 @@
+<%# Likes, comments and who liked it. One Turbo frame, so liking updates the
+    count and the names together. %>
+<%= turbo_frame_tag dom_id(post, :reaction), class: "post-stats__group" do %>
+  <% if current_account.enable_reactions %>
+    <% liked = post.reacted_by?(current_user) %>
+    <%= button_to post_reaction_path(post),
+                  method: liked ? :delete : :post,
+                  class: class_names("like-button like-button--compact", "like-button--liked" => liked),
+                  aria: { pressed: liked } do %>
+      <%= icon :heart, size: 18 %><%= post.reactions.size %><span class="visually-hidden"> <%= post.reactions.size == 1 ? "like" : "likes" %></span>
+    <% end %>
+  <% end %>
+  <% if current_account.enable_comments %>
+    <%= link_to post_path(post, anchor: "comments"), class: "post-stats__item", data: { turbo_frame: "_top" } do %>
+      <%= icon :comment, size: 18 %><%= post.comments.size %><span class="visually-hidden"> comments</span>
+    <% end %>
+  <% end %>
+  <% if current_account.enable_reactions && (names = liked_by_names(post)) %>
+    <span class="post-stats__people"><span class="visually-hidden">Liked by </span><%= names %></span>
+  <% end %>
+<% end %>
