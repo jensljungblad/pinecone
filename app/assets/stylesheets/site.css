@@ -60,24 +60,24 @@
 
 .site-header { background: var(--card); border-bottom: 1px solid var(--border); }
 
+/* Site name and Posts on the left; "Manage site" (owner) and "Sign out" on the
+   right. Mockup: "Website · Header states". */
 .site-header__inner {
-  max-width: 1200px; margin: 0 auto; padding: 16px 24px;
+  max-width: 1200px; margin: 0 auto; padding: 14px 32px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: 12px 32px;
 }
 
-.site-header__name { font-family: var(--font-display); font-size: 26px; font-weight: 600; }
+.site-header__start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; }
+.site-header__name { font-family: var(--font-display); font-size: 28px; font-weight: 600; }
 
 .site-header__nav { display: flex; gap: 24px; font-weight: 500; }
-.site-header__nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-header__nav a[aria-current="page"] { color: var(--amber-text); }
 
-.site-header__meta { display: flex; align-items: center; gap: 16px; }
-
-.site .pill {
-  font-size: 14px; color: var(--ink-soft); background: var(--amber-tint);
-  padding: 8px 14px; border-radius: 999px;
-}
+.site-header__account { display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 500; }
+.site .site-header__account a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.site .site-header__account .link-button { color: var(--forest); }
+.site .site-header__account .link-button:hover { color: var(--amber-text); }
 
 .site .link-button {
   font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-soft);
@@ -216,9 +216,11 @@
 
 @media (max-width: 640px) {
   .site-main { padding: 24px 24px 48px; }
-  .site-header__meta .pill { display: none; }
-  /* Name and sign out on the first row, links on the second. */
-  .site-header__inner { padding: 12px 24px 4px; gap: 0 16px; }
-  .site-header__nav { order: 3; width: 100%; }
-  .site-header__meta { margin-left: auto; }
+  /* Name and account links on the first row, Posts on the second. */
+  .site-header__inner { padding: 10px 16px 0; gap: 0 8px; }
+  .site-header__start { display: contents; }
+  .site-header__name { font-size: 24px; }
+  .site-header__account { gap: 14px; }
+  .site .site-header__account a, .site .site-header__account .link-button { padding: 0; }
+  .site-header__nav { order: 3; width: 100%; padding: 6px 0 12px; }
 }

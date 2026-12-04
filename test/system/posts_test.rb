@@ -32,4 +32,14 @@ class PostsTest < ApplicationSystemTestCase
     assert_selector ".like-button[aria-pressed='true']", text: "1 like"
     assert_text "Chandra liked this"
   end
+
+  test "comment on a post" do
+    within("##{dom_id(@post)}") { click_on "Open post →" }
+    assert_selector ".photos img.photo", count: 2
+
+    fill_in "Write a comment", with: "Lovely!"
+    click_on "Send"
+
+    within("#comments") { assert_text "Lovely!" }
+  end
 end

@@ -19,7 +19,10 @@
         <%= link_to "People", admin_users_path, aria: { current: ("page" if controller_name == "users") } %>
         <%= link_to "Settings", edit_admin_account_path, aria: { current: ("page" if controller_name == "accounts") } %>
       </nav>
-      <%= link_to "View my site →", root_path, class: "admin-sidebar__view" %>
+      <div class="admin-sidebar__footer">
+        <%= link_to "View my site →", root_path %>
+        <%= button_to "Sign out", session_path, method: :delete %>
+      </div>
     </aside>
 
     <main class="admin-main">

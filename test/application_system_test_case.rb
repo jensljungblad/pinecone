@@ -18,4 +18,11 @@ Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageClearFix)
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
   driven_by :selenium, using: :headless_chrome, screen_size: [ 1400, 1400 ]
+
+  # A fresh browser for every test: in headless Chrome 158, keystrokes are
+  # sometimes dropped in a browser that has already submitted a like.
+  def after_teardown
+    super
+    page.driver.quit
+  end
 end

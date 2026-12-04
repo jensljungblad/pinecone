@@ -55,7 +55,8 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select "img.photo", 3
     assert_select ".photos__row--pair", 1
     assert_select ".site-header__name", "Jens’s photos"
-    assert_select ".pill", "Private · shared with 1 person"
+    assert_select ".site-header__account a", 0
+    assert_select ".site-header__account button", "Sign out"
   end
 
   test "unanalyzed photos are square placeholders" do
@@ -75,6 +76,15 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "##{dom_id(@post)} .like-button[aria-pressed='true']", text: "1 like"
     assert_select "##{dom_id(posts(:two))} .like-button[aria-pressed='false']", text: "0 likes"
+  end
+
+  test "the owner sees Manage site in the header" do
+    delete session_path
+    sign_in_as users(:jens)
+
+    get posts_path
+
+    assert_select ".site-header__account a[href=?]", admin_root_path, text: "Manage site"
   end
 
   test "likes and comments are hidden when turned off" do

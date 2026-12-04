@@ -5,11 +5,6 @@ module ApplicationHelper
     owner ? "#{owner.name.split.first}’s photos" : "Pinecone"
   end
 
-  def shared_with_label
-    count = User.where(admin: false).count
-    "Private · shared with #{pluralize(count, "person", plural: "people")}"
-  end
-
   def icon(name, size: 20, **options)
     paths = {
       heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',

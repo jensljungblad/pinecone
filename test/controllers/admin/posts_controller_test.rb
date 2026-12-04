@@ -3,6 +3,13 @@ require "test_helper"
 class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
   setup { sign_in_as users(:jens) }
 
+  test "sidebar has view my site and sign out" do
+    get admin_posts_path
+
+    assert_select ".admin-sidebar__footer a[href=?]", root_path, text: "View my site →"
+    assert_select ".admin-sidebar__footer button", "Sign out"
+  end
+
   test "lists posts with a thumbnail and photo count" do
     add_photo(posts(:one))
 

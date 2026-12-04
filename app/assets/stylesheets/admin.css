@@ -69,8 +69,12 @@
 .site .admin-sidebar__nav a:hover { background: #22342C; color: var(--paper); }
 .site .admin-sidebar__nav a[aria-current="page"] { background: #2C4038; font-weight: 600; }
 
-.site .admin-sidebar__view { margin-top: auto; padding: 0 12px; font-size: 14px; color: #C9D3CB; }
-.site .admin-sidebar__view:hover { color: var(--paper); }
+.admin-sidebar__footer { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; padding: 0 12px; }
+.site .admin-sidebar__footer a, .site .admin-sidebar__footer button {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0;
+  font: inherit; font-size: 14px; color: #C9D3CB; background: none; border: none; cursor: pointer;
+}
+.site .admin-sidebar__footer a:hover, .site .admin-sidebar__footer button:hover { color: var(--paper); }
 
 .admin-main { flex: 999 1 560px; min-width: 0; padding: 40px 48px 56px; }
 .admin-main .flash { width: auto; max-width: 860px; margin: 0 0 24px; }
@@ -164,7 +168,7 @@
   .admin-sidebar__site { padding: 0; flex: 1 1 auto; }
   .admin-sidebar__host { display: none; }
   .admin-sidebar__nav { order: 3; flex-basis: 100%; flex-direction: row; overflow-x: auto; }
-  .site .admin-sidebar__view { order: 2; margin: 0; padding: 0; }
+  .admin-sidebar__footer { order: 2; margin: 0; padding: 0; flex-direction: row; gap: 16px; }
   .site .admin-sidebar__new { order: 4; flex-basis: 100%; }
   .admin-main { padding: 24px 20px 48px; }
   .admin-page__header h1 { font-size: 32px; }
