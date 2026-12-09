@@ -15,4 +15,17 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_select ".flash", text: /Invalid username or password/
   end
+
+  test "signing in and out shows no message" do
+    users(:chandra).update!(password: "password")
+
+    post session_path, params: { username: "chandra", password: "password" }
+    follow_redirect!
+    assert_response :success
+    assert_select ".flash", 0
+
+    delete session_path
+    follow_redirect!
+    assert_select ".flash", 0
+  end
 end
