@@ -7,7 +7,9 @@
 
   <%= render "posts/photos", post: @post %>
 
-  <p class="post-message post-message--large"><%= @post.message %></p>
+  <% if @post.message.present? %>
+    <p class="post-message post-message--large"><%= @post.message %></p>
+  <% end %>
 
   <%= render "posts/footer", post: @post, on_post_page: true %>
 

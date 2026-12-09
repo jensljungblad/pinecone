@@ -39,13 +39,20 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to admin_posts_path
   end
 
+  test "create a post with photos and no caption" do
+    file = fixture_file_upload("landscape.jpg", "image/jpeg")
+    assert_difference -> { Post.count } do
+      post admin_posts_path, params: { post: { message: "", attachments_attributes: [ { file: file, position: 0 } ] } }
+    end
+    assert_redirected_to admin_posts_path
+    assert_equal "", Post.newest_first.first.message
+  end
+
   test "invalid post re-renders with errors" do
-    post admin_posts_path, params: { post: { message: "" } }
+    post admin_posts_path, params: { post: { message: " " } }
 
     assert_response :unprocessable_entity
-    assert_select ".form-errors", count: 0
-    assert_select "textarea#post_message[aria-invalid=true][aria-describedby=post_message_error]"
-    assert_select "#post_message_error", text: "Caption can't be blank"
+    assert_select ".form-errors", text: /Add a photo or a caption/
   end
 
   test "edit page can delete the post" do

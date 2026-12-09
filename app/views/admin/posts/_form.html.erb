@@ -11,6 +11,7 @@
     <%= form.label :message, "Caption", class: "field__label" %>
     <%= form.text_area :message, rows: 3, class: "input", aria: field_error_aria(form, :message) %>
     <%= field_error form, :message %>
+    <p class="field__hint">Optional when the post has photos.</p>
   </div>
 
   <%= link_to admin_users_path, class: "audience" do %>

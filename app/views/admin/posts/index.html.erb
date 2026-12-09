@@ -27,7 +27,7 @@
                     <span class="admin-post__thumb" aria-hidden="true"></span>
                   <% end %>
                   <span class="admin-post__text">
-                    <b><%= truncate(post.message, length: 48, separator: " ") %></b>
+                    <b><%= post.message.present? ? truncate(post.message, length: 48, separator: " ") : "No caption" %></b>
                     <span><%= pluralize(post.photos.size, "photo") %></span>
                   </span>
                 </div>

@@ -1,6 +1,8 @@
 <article id="<%= dom_id post %>" class="feed-post">
   <p class="eyebrow"><%= link_to friendly_date(post.created_at), post %></p>
   <%= render "feed_photos", post: post %>
-  <p class="post-message"><%= post.message %></p>
+  <% if post.message.present? %>
+    <p class="post-message"><%= post.message %></p>
+  <% end %>
   <%= render "footer", post: post, on_post_page: false %>
 </article>

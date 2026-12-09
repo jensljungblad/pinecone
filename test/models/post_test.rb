@@ -10,6 +10,26 @@ class PostTest < ActiveSupport::TestCase
     assert_nil Post.new.preview_photo
   end
 
+  test "needs a caption, photos, or both" do
+    assert Post.new(message: "Just words").valid?
+
+    photo_only = Post.new
+    photo_only.attachments.new.file.attach(io: file_fixture("landscape.jpg").open, filename: "landscape.jpg")
+    assert photo_only.valid?
+
+    empty = Post.new(message: "  ")
+    assert_not empty.valid?
+    assert_includes empty.errors[:base], "Add a photo or a caption."
+  end
+
+  test "can't remove every photo from a post with no caption" do
+    post = posts(:one)
+    photo = add_photo(post)
+    post.update!(message: "")
+
+    assert_not post.update(attachments_attributes: [ { id: photo.id, _destroy: "1" } ])
+  end
+
   test "newer and older" do
     older = posts(:one)
     newer = posts(:two)
