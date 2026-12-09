@@ -1,17 +1,18 @@
-<article id="<%= dom_id comment %>" class="box mb-3">
-  <div class="is-flex is-justify-content-space-between is-align-items-flex-start">
-    <div>
-      <p><strong><%= comment.user.name %></strong></p>
-      <p class="mb-2"><%= simple_format comment.body %></p>
-      <p class="is-size-7 has-text-grey"><%= comment.created_at.strftime("%B %-d, %Y at %H:%M") %></p>
-    </div>
-
-    <% if comment.user == current_user || current_user.admin? %>
-      <%= button_to "Delete",
-                    post_comment_path(comment.commentable, comment),
-                    method: :delete,
-                    class: "button is-small",
-                    form: { data: { turbo_confirm: "Delete this comment?" } } %>
-    <% end %>
+<article id="<%= dom_id comment %>" class="comment">
+  <span class="avatar" style="--avatar: <%= avatar_color(comment.user) %>" aria-hidden="true"></span>
+  <div class="comment__body">
+    <p class="comment__meta">
+      <b><%= comment.user.name %></b>
+      <time datetime="<%= comment.created_at.iso8601 %>" title="<%= l comment.created_at, format: :long %>"><%= short_time_ago(comment.created_at) %></time>
+    </p>
+    <%= simple_format comment.body, class: "comment__text" %>
   </div>
+
+  <% if comment.user == current_user || current_user.admin? %>
+    <%= button_to "Delete",
+                  post_comment_path(comment.commentable, comment),
+                  method: :delete,
+                  class: "link-button comment__delete",
+                  form: { data: { turbo_confirm: "Delete this comment?" } } %>
+  <% end %>
 </article>

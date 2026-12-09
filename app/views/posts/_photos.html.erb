@@ -1,0 +1,10 @@
+<%# A post's own layout: every photo whole, one per row, full column width
+    (DESIGN.md, "Photos"). %>
+<% photos = post.photos %>
+<% if photos.any? %>
+  <div class="photos">
+    <% photos.each do |photo| %>
+      <%= photo_tag photo %>
+    <% end %>
+  </div>
+<% end %>

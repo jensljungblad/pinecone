@@ -26,5 +26,10 @@ module Pinecone
 
     # TODO: something
     config.mission_control.jobs.http_basic_auth_enabled = false
+
+    # Serve photos through the app at stable URLs instead of redirecting to
+    # short-lived signed disk URLs. Photos live on the server's own disk, and
+    # Safari mishandles cached redirects to revalidated files (broken images).
+    config.active_storage.resolve_model_to_route = :rails_storage_proxy
   end
 end

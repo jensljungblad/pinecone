@@ -1,0 +1,219 @@
+/* Member-facing site. Tokens and rules: see DESIGN.md ("Visual design").
+   Scoped to body.site so the Bulma-based admin and sign-in pages are unaffected. */
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fraunces-600-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+.site {
+  --forest: #16241E;
+  --paper: #F6F2EA;
+  --card: #FBFAF6;
+  --paper-2: #EFE8DA;
+  --border: #E2DACB;
+  --input-border: #857C6E;
+  --ink-soft: #4A5048;
+  --amber: #E8A23A;
+  --amber-text: #8A540B;
+  --amber-tint: #F3E2C2;
+  --amber-tint-2: #FBF0DC;
+  --like: #C2462E;
+
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--forest);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site *, .site *::before, .site *::after { box-sizing: border-box; }
+.site a { color: inherit; text-decoration: none; }
+.site a:hover { color: var(--amber-text); }
+.site :focus-visible { outline: 2px solid var(--amber-text); outline-offset: 2px; }
+.site p, .site h1, .site h2 { margin: 0; }
+.site form { margin: 0; }
+
+.site .visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Header */
+
+.site-header { background: var(--card); border-bottom: 1px solid var(--border); }
+
+/* Site name and Posts on the left; "Manage site" (owner) and "Sign out" on the
+   right. Mockup: "Website · Header states". */
+.site-header__inner {
+  max-width: 1200px; margin: 0 auto; padding: 14px 32px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 32px;
+}
+
+.site-header__start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; }
+.site-header__name { font-family: var(--font-display); font-size: 28px; font-weight: 600; }
+
+.site-header__nav { display: flex; gap: 24px; font-weight: 500; }
+.site-header__nav a[aria-current="page"] { color: var(--amber-text); }
+
+.site-header__account { display: flex; align-items: center; gap: 20px; font-size: 15px; font-weight: 500; }
+.site .site-header__account a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.site .site-header__account .link-button { color: var(--forest); }
+.site .site-header__account .link-button:hover { color: var(--amber-text); }
+
+.site .link-button {
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--ink-soft);
+  background: none; border: none; padding: 0 4px; min-height: 44px; cursor: pointer;
+}
+.site .link-button:hover { color: var(--amber-text); }
+
+/* Flash */
+
+.site .flash {
+  max-width: 720px; margin: 16px auto 0; width: calc(100% - 48px);
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+  background: var(--forest); color: var(--paper); border-radius: 12px;
+}
+.site .flash p { flex: 1; }
+.site .flash__close {
+  font: inherit; font-size: 22px; line-height: 1; color: inherit; background: none; border: none;
+  width: 44px; height: 44px; margin: -12px -8px -12px 0; cursor: pointer;
+}
+
+/* Page */
+
+.site-main { max-width: 720px; margin: 0 auto; padding: 40px 24px 64px; }
+
+.site .stack { display: flex; flex-direction: column; gap: 40px; }
+.site .stack--tight { gap: 24px; }
+.site .empty { color: var(--ink-soft); text-align: center; }
+
+.site .eyebrow {
+  font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--amber-text);
+}
+.site .eyebrow--large { font-size: 14px; }
+
+.site .back-link { font-size: 15px; font-weight: 600; color: var(--amber-text); }
+
+.site .post-message { font-size: 19px; line-height: 1.55; white-space: pre-line; }
+.site .post-message--large { font-size: 20px; }
+
+/* Feed */
+
+.feed-post {
+  display: flex; flex-direction: column; gap: 14px;
+  padding-bottom: 40px; border-bottom: 1px solid var(--border);
+}
+
+/* Photos: never cropped (DESIGN.md, "Photos"). Width and height attributes
+   reserve the space before the image loads. */
+
+.photos { display: flex; flex-direction: column; gap: 12px; }
+
+.site .photo {
+  display: block; width: 100%; height: auto; min-width: 0;
+  aspect-ratio: var(--ratio); border-radius: 12px; background: var(--paper-2);
+}
+.site .photo--pending { object-fit: contain; }
+
+/* Feed preview: the first photo, full width, plus "+N more". Its shape is
+   kept between 4:5 and 1.91:1, center-cropped beyond (DESIGN.md, "Photos"). */
+
+.feed-photos { position: relative; display: block; }
+.site .photo--cropped { object-fit: cover; }
+
+.site .feed-photos__more {
+  position: absolute; right: 12px; bottom: 12px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  font-size: 14px; font-weight: 600; color: var(--forest);
+  background: var(--card); border-radius: 999px;
+}
+.site .feed-photos:hover .feed-photos__more { color: var(--amber-text); }
+
+/* Post footer: Like and Comment, then "Liked by … · N comments" (mockup:
+   "Post footer states"). Same on the feed and the post page. */
+
+.post-footer { display: flex; flex-direction: column; gap: 12px; }
+.post-footer__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-footer__summary { font-size: 15px; color: var(--ink-soft); }
+.site .post-footer__summary a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.site .post-footer__summary a:hover { color: var(--amber-text); }
+
+.site .pill-button {
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--forest);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--input-border); border-radius: 999px;
+}
+.site .pill-button:hover { color: var(--forest); background: var(--paper-2); }
+.site .pill-button--liked, .site .pill-button--liked:hover { background: #FBEDEA; border-color: var(--like); }
+.site .pill-button--liked svg { fill: var(--like); stroke: var(--like); }
+
+.comments { display: flex; flex-direction: column; gap: 18px; padding-top: 8px; }
+.comments__title { font-size: 20px; font-weight: 600; }
+
+.comment { display: flex; align-items: flex-start; gap: 12px; }
+.avatar { flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; background: var(--avatar); }
+.comment__body { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.comment__meta { font-size: 15px; }
+.comment__meta time { font-size: 13px; color: var(--ink-soft); margin-left: 4px; }
+.comment__text { margin: 0; font-size: 16px; line-height: 1.5; }
+.site .comment__delete { font-size: 14px; }
+
+.comment-form { display: flex; flex-direction: column; gap: 6px; }
+.comment-form__label { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.comment-form__row { display: flex; gap: 10px; align-items: flex-end; }
+
+.site .input {
+  flex: 1; font: inherit; color: var(--forest); padding: 12px;
+  background: #FFFFFF; border: 1px solid var(--input-border); border-radius: 12px; resize: vertical;
+}
+
+/* Rails wraps fields with errors in this div; keep it out of the layout. */
+.site .field_with_errors { display: contents; }
+.site .field_with_errors .input { border-color: #8A2E1F; }
+
+.site .button {
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--paper); background: var(--forest);
+  border: none; border-radius: 12px; padding: 0 18px; min-height: 48px; cursor: pointer;
+}
+
+/* Newer / older */
+
+.post-nav {
+  display: flex; justify-content: space-between; gap: 16px;
+  border-top: 1px solid var(--border); padding-top: 20px; font-size: 15px;
+}
+.post-nav a { display: flex; flex-direction: column; }
+.post-nav span { color: var(--ink-soft); }
+.post-nav__older { margin-left: auto; text-align: right; }
+
+@media (max-width: 640px) {
+  .site-main { padding: 24px 24px 48px; }
+  /* Name and account links on the first row, Posts on the second. */
+  .site-header__inner { padding: 10px 16px 0; gap: 0 8px; }
+  .site-header__start { display: contents; }
+  .site-header__name { font-size: 24px; }
+  .site-header__account { gap: 14px; }
+  .site .site-header__account a, .site .site-header__account .link-button { padding: 0; }
+  .site-header__nav { order: 3; width: 100%; padding: 6px 0 12px; }
+}

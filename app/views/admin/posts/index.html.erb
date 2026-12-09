@@ -1,41 +1,48 @@
 <% content_for :title, "Posts" %>
 
-<section class="mb-5">
-  <div class="level">
-    <div class="level-left">
-      <div class="level-item">
-        <h1 class="subtitle is-4">Posts</h1>
-      </div>
+<div class="admin-page">
+  <header class="admin-page__header">
+    <h1>Posts</h1>
+    <p><%= pluralize(@posts.size, "post") %></p>
+  </header>
+
+  <% if @posts.any? %>
+    <div class="admin-table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Post</th>
+            <th scope="col">Date</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @posts.each do |post| %>
+            <tr id="<%= dom_id post %>">
+              <td>
+                <div class="admin-post">
+                  <% if (photo = post.photos.first) %>
+                    <%= image_tag photo.file.variant(resize_to_fill: [ 112, 112 ]), alt: "", class: "admin-post__thumb" %>
+                  <% else %>
+                    <span class="admin-post__thumb" aria-hidden="true"></span>
+                  <% end %>
+                  <span class="admin-post__text">
+                    <b><%= post.message.present? ? truncate(post.message, length: 48, separator: " ") : "No message" %></b>
+                    <span><%= pluralize(post.photos.size, "photo") %></span>
+                  </span>
+                </div>
+              </td>
+              <td class="admin-table__muted"><%= friendly_date(post.created_at) %></td>
+              <td class="admin-table__actions"><%= link_to "Edit", edit_admin_post_path(post) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
     </div>
-
-    <div class="level-right">
-      <div class="buttons">
-        <%= link_to 'New', new_admin_post_path, class: 'button' %>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div id="posts" class="columns is-multiline">
-  <% @posts.each do |post| %>
-    <div class="column is-one-third">
-      <%= link_to edit_admin_post_path(post), class: "card", style: "height: 100%; display: flex; flex-direction: column; text-decoration: none; color: inherit;" do %>
-        <% if post.attachments.first&.file&.attached? %>
-          <div class="card-image" style="overflow: hidden; height: 300px;">
-            <%= image_tag post.attachments.first.file.variant(resize_to_fill: [600, 600]), style: "width: 100%; height: 100%; object-fit: cover; display: block;" %>
-          </div>
-        <% else %>
-          <div class="card-image" style="overflow: hidden; height: 300px; background-color: #f5f5f5; display: flex; align-items: center; justify-content: center;">
-            <span class="has-text-grey">No image</span>
-          </div>
-        <% end %>
-
-        <div class="card-content" style="flex-grow: 1; display: flex; flex-direction: column; justify-content: flex-end;">
-          <p class="subtitle is-6 has-text-grey mb-2">
-            <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
-          </p>
-        </div>
-      <% end %>
+  <% else %>
+    <div class="card empty-card">
+      <p>No posts yet.</p>
+      <%= link_to "Write your first post", new_admin_post_path, class: "button" %>
     </div>
   <% end %>
 </div>

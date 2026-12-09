@@ -1,40 +1,25 @@
-<%= form_with(model: [:admin, post], html: { class: "box", enctype: "multipart/form-data" }) do |form| %>
-  <% if post.errors.any? %>
-    <div class="notification is-danger">
-      <p class="mb-2"><strong><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</strong></p>
-      <div class="content">
-        <ul>
-          <% post.errors.each do |error| %>
-            <li><%= error.full_message %></li>
-          <% end %>
-        </ul>
-      </div>
-    </div>
+<%= form_with(model: [ :admin, post ], class: "card form", html: { enctype: "multipart/form-data" }) do |form| %>
+  <%= render "shared/errors", record: post, fields: %i[message] %>
+
+  <div class="field">
+    <p class="field__label">Photos</p>
+    <%= render "attachments_editor", form: form, post: post %>
+    <p class="field__hint">Drag photos here from your computer, and drag them to change the order. Thumbnails are square; the full photos keep their original shape.</p>
+  </div>
+
+  <div class="field">
+    <%= form.label :message, class: "field__label" %>
+    <%= form.text_area :message, rows: 3, class: "input", aria: field_error_aria(form, :message) %>
+    <%= field_error form, :message %>
+    <p class="field__hint">Optional when the post has photos.</p>
+  </div>
+
+  <%= link_to admin_users_path, class: "audience" do %>
+    <span><b>Who can see it:</b> the <%= pluralize(User.where(admin: false).count, "person", plural: "people") %> on your site</span>
+    <span class="audience__link">People</span>
   <% end %>
 
-  <div class="field">
-    <%= form.label :message, class: "label" %>
-    <div class="control">
-      <%= form.text_area :message, class: "input" %>
-    </div>
-  </div>
-
-  <div class="field">
-    <%= form.label :attachments, "Photos", class: "label" %>
-    <%= render "attachments_editor", form: form, post: post %>
-  </div>
-
-  <div class="field">
-    <div class="control">
-      <%= form.submit class: "button" %>
-    </div>
-  </div>
-<% end %>
-
-<% if post.persisted? %>
-  <div class="box">
-    <%= form_with(model: [:admin, post], method: :delete, local: true) do |f| %>
-      <%= f.submit "Delete Post", class: 'button', data: { turbo_confirm: "Are you sure?" } %>
-    <% end %>
+  <div class="form__actions">
+    <%= form.submit post.persisted? ? "Save changes" : "Post to my site", class: "button" %>
   </div>
 <% end %>

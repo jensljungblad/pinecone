@@ -2,7 +2,7 @@ class Admin::PostsController < AdminController
   before_action :set_post, only: %i[ edit update destroy ]
 
   def index
-    @posts = Post.order(created_at: :desc)
+    @posts = Post.newest_first.includes(attachments: { file_attachment: :blob })
   end
 
   def new
@@ -17,7 +17,7 @@ class Admin::PostsController < AdminController
 
     respond_to do |format|
       if @post.save
-        format.html { redirect_to admin_posts_path, notice: "Post was successfully created." }
+        format.html { redirect_to admin_posts_path, notice: "Posted." }
       else
         format.html { render :new, status: :unprocessable_entity }
       end
@@ -27,7 +27,7 @@ class Admin::PostsController < AdminController
   def update
     respond_to do |format|
       if @post.update(post_params)
-        format.html { redirect_to admin_posts_path, notice: "Post was successfully updated.", status: :see_other }
+        format.html { redirect_to admin_posts_path, notice: "Changes saved.", status: :see_other }
       else
         format.html { render :edit, status: :unprocessable_entity }
       end
@@ -38,7 +38,7 @@ class Admin::PostsController < AdminController
     @post.destroy!
 
     respond_to do |format|
-      format.html { redirect_to admin_posts_path, notice: "Post was successfully destroyed.", status: :see_other }
+      format.html { redirect_to admin_posts_path, notice: "Post deleted.", status: :see_other }
     end
   end
 

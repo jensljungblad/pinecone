@@ -12,7 +12,7 @@ class SetupController < ApplicationController
 
     if @setup.save
       session[:user_id] = @setup.user.id
-      redirect_to admin_root_path, notice: "Welcome to Pinecone!"
+      redirect_to admin_root_path
     else
       render :new, status: :unprocessable_entity
     end

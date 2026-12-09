@@ -9,6 +9,7 @@ export default class extends Controller {
     this.newIndex = 1_000_000
     this.sortable = Sortable.create(this.gridTarget, {
       animation: 150,
+      draggable: ".attachment-item",
       onEnd: () => this.updatePositions()
     })
     this.updatePositions()
@@ -19,7 +20,6 @@ export default class extends Controller {
   }
 
   openPicker(event) {
-    if (event.target.closest(".attachment-item")) return
     this.pickerTarget.click()
   }
 
@@ -84,10 +84,10 @@ export default class extends Controller {
     del.className = "attachment-delete"
     del.setAttribute("aria-label", "Remove photo")
     del.dataset.action = "attachments#removeItem"
-    del.innerHTML = `<span class="icon"><i class="fa-solid fa-xmark"></i></span>`
+    del.textContent = "×"
 
     item.append(fileInput, positionInput, img, del)
-    this.gridTarget.appendChild(item)
+    this.gridTarget.insertBefore(item, this.dropzoneTarget)
     this.updatePositions()
   }
 

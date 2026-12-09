@@ -1,30 +1,10 @@
-<div class="section">
-  <div class="container is-max-tablet">
-    <div id="posts">
-      <% if @posts.any? %>
-        <% @posts.each do |post| %>
-          <article id="<%= dom_id post %>" class="card mb-5">
-            <% if post.attachments.first&.file&.attached? %>
-              <div class="card-image" style="overflow: hidden; max-height: 600px;">
-                <%= image_tag post.attachments.first.file.variant(resize_to_fill: [1200, 1200]), style: "width: 100%; height: auto; display: block;" %>
-              </div>
-            <% end %>
+<% content_for :title, "Posts" %>
 
-            <div class="card-content">
-              <p class=""><%= post.message %></p>
-              <p class="subtitle is-7 has-text-grey mb-3">
-                <%= post.created_at.strftime("%B %-d, %Y at %H:%M") %>
-              </p>
-              <div class="buttons">
-                <%= render "reaction_button", post: post %>
-                <%= render "comment_link", post: post %>
-              </div>
-            </div>
-          </article>
-        <% end %>
-      <% else %>
-        <p class="has-text-centered has-text-grey">No posts yet.</p>
-      <% end %>
-    </div>
-  </div>
+<div class="stack" id="posts">
+  <h1 class="visually-hidden">Posts</h1>
+  <% if @posts.any? %>
+    <%= render @posts %>
+  <% else %>
+    <p class="empty">No posts yet.</p>
+  <% end %>
 </div>

@@ -1,9 +1,7 @@
 <% flash.each do |type, message| %>
   <% next if message.blank? %>
-  <div class="toast" data-controller="notification" data-notification-delay-value="5000">
-    <div class="notification">
-      <button class="delete" data-action="notification#dismiss"></button>
-      <%= message %>
-    </div>
+  <div class="flash" role="status" data-controller="notification" data-notification-delay-value="5000">
+    <p><%= message %></p>
+    <button type="button" class="flash__close" aria-label="Dismiss" data-action="notification#dismiss">×</button>
   </div>
 <% end %>

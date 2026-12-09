@@ -1,41 +1,32 @@
-<p class="mb-3">Welcome! You've been invited to a Pinecone.</p>
+<% content_for :title, "Join" %>
 
-<%= form_with model: @user, url: "/join/#{@account.join_code}", method: :post do |form| %>
-  <% if @user.errors.any? %>
-    <div class="message is-danger">
-      <div class="message-body">
-        <strong><%= pluralize(@user.errors.count, "error") %> prohibited this user from being saved:</strong>
-        <ul>
-          <% @user.errors.full_messages.each do |message| %>
-            <li><%= message %></li>
-          <% end %>
-        </ul>
-      </div>
+<div class="auth-card">
+  <div class="auth-card__intro">
+    <h1 class="auth-card__title">You’re invited to <%= site_name %></h1>
+    <p>Make an account to see the posts and photos shared here. Only people with the invite link can join.</p>
+  </div>
+
+  <%= form_with model: @user, url: join_path(join_code: @account.join_code), method: :post, class: "form" do |form| %>
+    <%= render "shared/errors", record: @user, fields: %i[name username password] %>
+    <div class="field">
+      <%= form.label :name, "Your name", class: "field__label" %>
+      <%= form.text_field :name, class: "input", autocomplete: "name", required: true, aria: field_error_aria(form, :name) %>
+      <%= field_error form, :name %>
     </div>
+    <div class="field">
+      <%= form.label :username, class: "field__label" %>
+      <%= form.text_field :username, class: "input", autocomplete: "username", autocapitalize: "none", pattern: "[a-zA-Z0-9]+", required: true, aria: field_error_aria(form, :username) %>
+      <%= field_error form, :username %>
+      <p class="field__hint">Letters and numbers only.</p>
+    </div>
+    <div class="field">
+      <%= form.label :password, class: "field__label" %>
+      <%= form.password_field :password, class: "input", autocomplete: "new-password", minlength: 8, required: true, aria: field_error_aria(form, :password) %>
+      <%= field_error form, :password %>
+      <p class="field__hint">At least 8 characters.</p>
+    </div>
+    <%= form.submit "Join", class: "button button--block" %>
   <% end %>
 
-  <div class="field">
-    <%= form.label :username, class: 'label has-text-weight-normal' %>
-    <%= form.text_field :username, class: 'input', autocomplete: 'username', pattern: '[a-zA-Z0-9]+' %>
-  </div>
-
-  <div class="field">
-    <%= form.label :password, class: 'label has-text-weight-normal' %>
-    <%= form.password_field :password, class: 'input' %>
-  </div>
-
-  <div class="field">
-    <%= form.label :name, "Full name", class: 'label has-text-weight-normal' %>
-    <%= form.text_field :name, class: 'input' %>
-  </div>
-
-  <div class="field">
-    <div class="control">
-      <%= form.submit "Join", class: 'button is-fullwidth' %>
-    </div>
-  </div>
-<% end %>
-
-<p class="mt-4 has-text-centered has-text-grey">
-  Already joined? <%= link_to "Sign in", new_session_path %>
-</p>
+  <p class="auth-card__footer">Already joined? <%= link_to "Sign in", new_session_path %></p>
+</div>

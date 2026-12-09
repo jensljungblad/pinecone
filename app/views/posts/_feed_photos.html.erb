@@ -1,0 +1,13 @@
+<%# The feed shows a preview, never all photos (DESIGN.md, "Scrolling a feed"):
+    the first photo, full width, plus "+N more". The whole photo links to the
+    post. %>
+<% if (photo = post.preview_photo) %>
+  <% more = post.photos.size - 1 %>
+  <%= link_to post, class: "feed-photos",
+                    aria: { label: ["Open post", (pluralize(more, "more photo") if more.positive?)].compact.join(", ") } do %>
+    <%= photo_tag photo, lazy: true, feed: true %>
+    <% if more.positive? %>
+      <span class="feed-photos__more" aria-hidden="true">+<%= more %> more</span>
+    <% end %>
+  <% end %>
+<% end %>

@@ -14,7 +14,8 @@ Rails.application.routes.draw do
 
   namespace :admin do
     resources :posts
-    resources :users
+    resources :users, only: %i[ index destroy ]
+    resource :invite_link, only: :create
     resource :account, only: %i[ edit update ]
 
     root to: "posts#index"

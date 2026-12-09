@@ -1,0 +1,34 @@
+<%# Under every post's message, on the feed and the post page (mockup: "Post
+    footer states"). One Turbo frame, so liking updates the button and the
+    "Liked by" line together. On the feed the links open the post; on the post
+    page they jump down the page. %>
+<% likes, comments = current_account.enable_reactions, current_account.enable_comments %>
+<% if likes || comments %>
+  <%= turbo_frame_tag dom_id(post, :reaction), class: "post-footer" do %>
+    <% comments_url = on_post_page ? "#comments" : post_path(post, anchor: "comments") %>
+    <div class="post-footer__buttons">
+      <% if likes %>
+        <% liked = post.reacted_by?(current_user) %>
+        <%= button_to post_reaction_path(post),
+                      method: liked ? :delete : :post,
+                      class: class_names("pill-button", "pill-button--liked" => liked),
+                      aria: { pressed: liked } do %>
+          <%= icon :heart %><%= liked ? "Liked" : "Like" %>
+        <% end %>
+      <% end %>
+      <% if comments %>
+        <%= link_to (on_post_page ? "#comment-box" : comments_url),
+                    class: "pill-button", data: { turbo_frame: "_top" } do %>
+          <%= icon :comment %>Comment
+        <% end %>
+      <% end %>
+    </div>
+
+    <% sentence = liked_by_sentence(post) if likes %>
+    <% comment_count = post.comments.size if comments %>
+    <% comment_link = link_to(pluralize(comment_count, "comment"), comments_url, data: { turbo_frame: "_top" }) if comment_count&.positive? %>
+    <% if sentence || comment_link %>
+      <p class="post-footer__summary"><%= safe_join([ sentence, comment_link ].compact, " · ") %></p>
+    <% end %>
+  <% end %>
+<% end %>
