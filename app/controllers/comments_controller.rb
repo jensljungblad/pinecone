@@ -4,12 +4,13 @@ class CommentsController < ApplicationController
   before_action :set_post
 
   def create
-    @comment = @post.comments.build(comment_params.merge(user: current_user))
+    # Not built through @post.comments, so a failed comment isn't listed on the page.
+    @comment = Comment.new(comment_params.merge(user: current_user, commentable: @post))
 
     if @comment.save
       redirect_to post_path(@post, anchor: helpers.dom_id(@comment)), status: :see_other
     else
-      redirect_to post_path(@post), alert: @comment.errors.full_messages.to_sentence, status: :see_other
+      render "posts/show", status: :unprocessable_entity
     end
   end
 

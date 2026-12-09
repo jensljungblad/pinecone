@@ -17,12 +17,15 @@ class CommentsControllerTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
-  test "POST with empty body redirects with alert" do
+  test "a blank comment shows the error under the comment box" do
     assert_no_difference -> { @post.comments.count } do
-      post post_comments_path(@post), params: { comment: { body: "" } }
+      post post_comments_path(@post), params: { comment: { body: "   " } }
     end
-    assert_redirected_to post_path(@post)
-    assert_match(/can't be blank/i, flash[:alert])
+    assert_response :unprocessable_entity
+    assert_nil flash[:alert]
+    assert_select "textarea#comment-box[aria-invalid=true][aria-describedby=comment_body_error]"
+    assert_select "#comment_body_error", text: "Comment can't be blank"
+    assert_select ".comment", count: @post.comments.count
   end
 
   test "DELETE removes the user's own comment" do

@@ -1,7 +1,9 @@
-<%= form_with(model: [ post, Comment.new ], local: true, class: "comment-form") do |f| %>
+<% comment = local_assigns[:comment] || Comment.new %>
+<%= form_with(model: [ post, comment ], local: true, class: "comment-form") do |f| %>
   <%= f.label :body, "Write a comment", for: "comment-box", class: "comment-form__label" %>
   <div class="comment-form__row">
-    <%= f.text_area :body, rows: 2, required: true, id: "comment-box", class: "input" %>
+    <%= f.text_area :body, rows: 2, required: true, id: "comment-box", class: "input", aria: field_error_aria(f, :body) %>
     <%= f.submit "Send", class: "button" %>
   </div>
+  <%= field_error f, :body %>
 <% end %>
