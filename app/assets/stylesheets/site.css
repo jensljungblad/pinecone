@@ -128,16 +128,12 @@
    reserve the space before the image loads. */
 
 .photos { display: flex; flex-direction: column; gap: 12px; }
-.photos__row { display: flex; gap: 12px; }
 
 .site .photo {
   display: block; width: 100%; height: auto; min-width: 0;
   aspect-ratio: var(--ratio); border-radius: 12px; background: var(--paper-2);
 }
 .site .photo--pending { object-fit: contain; }
-.photos__row--pair .photo { flex: 1 1 0; }
-.photos__row--portrait { justify-content: center; }
-.photos__row--portrait .photo { width: min(100%, calc(80vh * var(--ar))); }
 
 /* Feed preview: the first photo, full width, plus "+N more". Its shape is
    kept between 4:5 and 1.91:1, center-cropped beyond (DESIGN.md, "Photos"). */

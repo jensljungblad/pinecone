@@ -58,14 +58,13 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".photos + .post-message", "First post"
   end
 
-  test "post page shows every photo and the header" do
+  test "post page shows every photo, one per row, and the header" do
     3.times { add_photo(@post, :portrait) }
 
     get post_path(@post)
 
     assert_response :success
-    assert_select "img.photo", 3
-    assert_select ".photos__row--pair", 1
+    assert_select ".photos > img.photo:not(.photo--cropped)", 3
     assert_select ".site-header__name", "Jens’s photos"
     assert_select ".site-header__account a", 0
     assert_select ".site-header__account button", "Sign out"

@@ -1,13 +1,10 @@
-<%# A post's own layout: landscape photos full width, portrait photos in pairs. %>
-<% rows = post.photo_rows %>
-<% if rows.any? %>
+<%# A post's own layout: every photo whole, one per row, full column width
+    (DESIGN.md, "Photos"). %>
+<% photos = post.photos %>
+<% if photos.any? %>
   <div class="photos">
-    <% rows.each do |row| %>
-      <div class="photos__row <%= "photos__row--pair" if row.size == 2 %> <%= "photos__row--portrait" if row.size == 1 && row.first.portrait? %>">
-        <% row.each do |photo| %>
-          <%= photo_tag photo %>
-        <% end %>
-      </div>
+    <% photos.each do |photo| %>
+      <%= photo_tag photo %>
     <% end %>
   </div>
 <% end %>

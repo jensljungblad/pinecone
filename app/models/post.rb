@@ -33,16 +33,4 @@ class Post < ApplicationRecord
   def preview_photo
     photos.first
   end
-
-  # Photos grouped for the post layout: each landscape photo gets its own
-  # row; consecutive portrait photos sit in pairs.
-  def photo_rows
-    photos.each_with_object([]) do |photo, rows|
-      if photo.portrait? && rows.last&.size == 1 && rows.last.first.portrait?
-        rows.last << photo
-      else
-        rows << [ photo ]
-      end
-    end
-  end
 end

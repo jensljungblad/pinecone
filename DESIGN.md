@@ -60,7 +60,9 @@ Which rule applies depends on what the person is doing, not which screen
 they're on:
 
 - **Looking at a photo** (a post's photos, the full-size viewer): show the
-  whole photo at its real aspect ratio. Never crop.
+  whole photo at its real aspect ratio. Never crop. In a post, photos stack
+  one per row, each filling the column's width; never paired up or shrunk to
+  fit the screen height.
 - **Browsing a collection on a wide screen** (an album in a browser):
   justified rows at real aspect ratios, in order.
 - **Browsing a collection on a narrow screen** (an album on a phone): a

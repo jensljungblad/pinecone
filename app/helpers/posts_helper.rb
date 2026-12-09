@@ -35,7 +35,7 @@ module PostsHelper
               width: width, height: height, alt: "", loading: (lazy ? "lazy" : "eager"),
               class: class_names("photo", "photo--pending" => !photo.dimensions?,
                                           "photo--cropped" => feed && photo.feed_cropped?),
-              style: "--ratio: #{width} / #{height}; --ar: #{photo.aspect_ratio.round(4)}"
+              style: "--ratio: #{width} / #{height}"
   end
 
   # "Liked by You, Ben and 7 others": you first, then the others in the order
