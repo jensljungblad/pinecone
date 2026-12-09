@@ -13,7 +13,7 @@ class AdminPostsTest < ApplicationSystemTestCase
     visit new_admin_post_path
     find("input[type=file]", visible: :all).attach_file(file_fixture("landscape.jpg"), make_visible: true)
     assert_selector ".attachment-item img", count: 1
-    fill_in "Caption", with: "Sunday walk"
+    fill_in "Message", with: "Sunday walk"
     click_on "Post to my site"
 
     assert_text "Posted."

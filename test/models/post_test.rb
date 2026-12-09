@@ -10,7 +10,7 @@ class PostTest < ActiveSupport::TestCase
     assert_nil Post.new.preview_photo
   end
 
-  test "needs a caption, photos, or both" do
+  test "needs a message, photos, or both" do
     assert Post.new(message: "Just words").valid?
 
     photo_only = Post.new
@@ -19,10 +19,10 @@ class PostTest < ActiveSupport::TestCase
 
     empty = Post.new(message: "  ")
     assert_not empty.valid?
-    assert_includes empty.errors[:base], "Add a photo or a caption."
+    assert_includes empty.errors[:base], "Add a photo or a message."
   end
 
-  test "can't remove every photo from a post with no caption" do
+  test "can't remove every photo from a post with no message" do
     post = posts(:one)
     photo = add_photo(post)
     post.update!(message: "")

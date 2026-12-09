@@ -48,7 +48,7 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select "img.photo--cropped", 0
   end
 
-  test "caption comes after the photos" do
+  test "message comes after the photos" do
     add_photo(@post, :landscape)
 
     get posts_path

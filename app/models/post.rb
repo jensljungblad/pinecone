@@ -5,10 +5,10 @@ class Post < ApplicationRecord
 
   accepts_nested_attributes_for :attachments, allow_destroy: true
 
-  # A post needs a caption, photos, or both. The column is NOT NULL, so a
-  # photo-only post stores an empty caption.
+  # A post needs a message, photos, or both. The column is NOT NULL, so a
+  # photo-only post stores an empty message.
   attribute :message, default: ""
-  validate :caption_or_photos
+  validate :message_or_photos
 
 
   scope :newest_first, -> { order(created_at: :desc, id: :desc) }
@@ -40,9 +40,9 @@ class Post < ApplicationRecord
 
   private
 
-  def caption_or_photos
+  def message_or_photos
     return if message.present? || attachments.any? { |attachment| !attachment.marked_for_destruction? }
 
-    errors.add(:base, "Add a photo or a caption.")
+    errors.add(:base, "Add a photo or a message.")
   end
 end

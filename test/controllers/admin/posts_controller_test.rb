@@ -39,7 +39,7 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to admin_posts_path
   end
 
-  test "create a post with photos and no caption" do
+  test "create a post with photos and no message" do
     file = fixture_file_upload("landscape.jpg", "image/jpeg")
     assert_difference -> { Post.count } do
       post admin_posts_path, params: { post: { message: "", attachments_attributes: [ { file: file, position: 0 } ] } }
@@ -52,7 +52,7 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
     post admin_posts_path, params: { post: { message: " " } }
 
     assert_response :unprocessable_entity
-    assert_select ".form-errors", text: /Add a photo or a caption/
+    assert_select ".form-errors", text: /Add a photo or a message/
   end
 
   test "edit page can delete the post" do
