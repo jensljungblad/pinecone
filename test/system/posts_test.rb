@@ -18,24 +18,27 @@ class PostsTest < ApplicationSystemTestCase
   test "like a post from the feed" do
     within "##{dom_id(@post)}" do
       assert_selector "img.photo", count: 1
-      assert_link "+1 more"
-      click_on "0 likes"
-      assert_selector ".like-button[aria-pressed='true']", text: "1"
-      assert_selector ".post-stats__people", text: "Chandra"
+      assert_text "+1 more"
+      click_on "Like"
+      assert_selector ".pill-button[aria-pressed='true']", text: "Liked"
+      assert_selector ".post-footer__summary", text: "Liked by You"
     end
   end
 
   test "open a post from the feed and like it" do
-    within("##{dom_id(@post)}") { click_on "Open post →" }
+    within("##{dom_id(@post)}") { click_on "Open post, 1 more photo" }
 
     assert_selector ".photos img.photo", count: 2
-    click_on "0 likes"
-    assert_selector ".like-button[aria-pressed='true']", text: "1 like"
-    assert_text "Chandra liked this"
+    click_on "Like"
+    assert_selector ".pill-button[aria-pressed='true']", text: "Liked"
+    assert_text "Liked by You"
+    click_on "Liked"
+    assert_selector ".pill-button[aria-pressed='false']", text: "Like"
+    assert_no_text "Liked by"
   end
 
   test "comment on a post" do
-    within("##{dom_id(@post)}") { click_on "Open post →" }
+    within("##{dom_id(@post)}") { click_on "Comment" }
     assert_selector ".photos img.photo", count: 2
 
     fill_in "Write a comment", with: "Lovely!"

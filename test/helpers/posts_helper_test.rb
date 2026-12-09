@@ -19,16 +19,18 @@ class PostsHelperTest < ActionView::TestCase
     end
   end
 
-  test "liked_by_names lists the first two, in the order they liked" do
+  test "liked_by_sentence lists you first, then the others in the order they liked" do
     post = posts(:one)
-    assert_nil liked_by_names(post)
+    assert_nil liked_by_sentence(post, viewer: users(:jens))
 
     Reaction.create!(user: users(:chandra), reactable: post, created_at: 2.hours.ago)
+    assert_equal "Liked by Chandra", liked_by_sentence(post.reload, viewer: users(:jens))
+
     Reaction.create!(user: users(:jens), reactable: post, created_at: 1.hour.ago)
-    assert_equal "Chandra and Jens", liked_by_names(post.reload)
-    assert_equal "Chandra and Jens liked this", liked_by_sentence(post)
+    assert_equal "Liked by You and Chandra", liked_by_sentence(post.reload, viewer: users(:jens))
+    assert_equal "Liked by Chandra and Jens", liked_by_sentence(post, viewer: nil)
 
     3.times { |i| Reaction.create!(user: User.create!(username: "u#{i}", name: "User #{i}"), reactable: post) }
-    assert_equal "Chandra, Jens and 3 others", liked_by_names(post.reload)
+    assert_equal "Liked by You, Chandra and 3 others", liked_by_sentence(post.reload, viewer: users(:jens))
   end
 end

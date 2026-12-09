@@ -35,20 +35,17 @@ module PostsHelper
               style: "--ratio: #{width} / #{height}; --ar: #{photo.aspect_ratio.round(4)}"
   end
 
-  # "Ben, Clara and 7 others": who liked a post, in the order they liked it.
-  def liked_by_names(post)
-    names = post.reactions.sort_by(&:created_at).map { |reaction| reaction.user.name.split.first }
+  # "Liked by You, Ben and 7 others": you first, then the others in the order
+  # they liked it.
+  def liked_by_sentence(post, viewer: current_user)
+    reactions = post.reactions.sort_by(&:created_at)
+    mine, others = reactions.partition { |reaction| reaction.user_id == viewer&.id }
+    names = mine.map { "You" } + others.map { |reaction| reaction.user.name.split.first }
     return if names.empty?
 
     shown = names.first(2)
-    others = names.size - shown.size
-    parts = others.positive? ? shown + [ pluralize(others, "other") ] : shown
-    parts.to_sentence(two_words_connector: " and ", last_word_connector: " and ")
-  end
-
-  # "Ben, Clara and 7 others liked this"
-  def liked_by_sentence(post)
-    names = liked_by_names(post)
-    "#{names} liked this" if names
+    rest = names.size - shown.size
+    parts = rest.positive? ? shown + [ pluralize(rest, "other") ] : shown
+    "Liked by #{parts.to_sentence(two_words_connector: " and ", last_word_connector: " and ")}"
   end
 end

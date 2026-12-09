@@ -74,10 +74,10 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     get posts_path
 
-    assert_select "##{dom_id(@post)} .like-button[aria-pressed='true']", text: "1 like"
-    assert_select "##{dom_id(posts(:two))} .like-button[aria-pressed='false']", text: "0 likes"
-    assert_select "##{dom_id(@post)} .post-stats__people", text: "Liked by Chandra"
-    assert_select "##{dom_id(posts(:two))} .post-stats__people", 0
+    assert_select "##{dom_id(@post)} .pill-button[aria-pressed='true']", text: "Liked"
+    assert_select "##{dom_id(posts(:two))} .pill-button[aria-pressed='false']", text: "Like"
+    assert_select "##{dom_id(@post)} .post-footer__summary", text: "Liked by You"
+    assert_select "##{dom_id(posts(:two))} .post-footer__summary", 0
   end
 
   test "the owner sees Manage site in the header" do
@@ -92,9 +92,8 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
   test "likes and comments are hidden when turned off" do
     get post_path(@post)
 
-    assert_select ".like-button", 0
+    assert_select ".post-footer", 0
     assert_select "#comments", 0
-    assert_select ".comment-link", 0
   end
 
   test "comments section with form when on" do
@@ -113,8 +112,24 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
 
     get post_path(@post)
 
-    assert_select ".like-button", text: "1 like"
-    assert_select ".post-actions__people", "Jens liked this"
+    assert_select ".pill-button[aria-pressed='false']", text: "Like"
+    assert_select ".post-footer__summary", "Liked by Jens"
+    assert_select ".post-footer a", text: "Comment", count: 0
+  end
+
+  test "footer shows the comment count and links to the comment box" do
+    @account.update!(enable_comments: true, enable_reactions: true)
+    Comment.create!(user: users(:jens), commentable: @post, body: "So pretty!")
+    Reaction.create!(user: users(:chandra), reactable: @post)
+
+    get post_path(@post)
+    assert_select ".post-footer a.pill-button[href='#comment-box']", text: "Comment"
+    assert_select ".post-footer__summary", text: /\ALiked by You · 1 comment\z/
+    assert_select "textarea#comment-box"
+
+    get posts_path
+    assert_select "##{dom_id(@post)} .post-footer a.pill-button[href=?]", post_path(@post, anchor: "comments")
+    assert_select "##{dom_id(@post)} .post-footer__summary a[href=?]", post_path(@post, anchor: "comments"), text: "1 comment"
   end
 
   test "post page links to newer and older posts" do

@@ -124,12 +124,6 @@
   padding-bottom: 40px; border-bottom: 1px solid var(--border);
 }
 
-.post-stats { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--ink-soft); }
-.site .post-stats__item { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink-soft); }
-.post-stats__group { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; }
-.post-stats__people { font-size: 14px; color: var(--ink-soft); }
-.site .post-stats__open { margin-left: auto; font-weight: 600; color: var(--amber-text); }
-
 /* Photos: never cropped (DESIGN.md, "Photos"). Width and height attributes
    reserve the space before the image loads. */
 
@@ -159,27 +153,26 @@
   font-size: 14px; font-weight: 600; color: var(--forest);
   background: var(--card); border-radius: 999px;
 }
-.site .feed-photos__more:hover { color: var(--amber-text); }
+.site .feed-photos:hover .feed-photos__more { color: var(--amber-text); }
 
-/* Likes and comments on a post */
+/* Post footer: Like and Comment, then "Liked by … · N comments" (mockup:
+   "Post footer states"). Same on the feed and the post page. */
 
-.post-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; font-size: 15px; }
-.post-actions__people { font-size: 14px; color: var(--ink-soft); }
+.post-footer { display: flex; flex-direction: column; gap: 12px; }
+.post-footer__buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+.post-footer__summary { font-size: 15px; color: var(--ink-soft); }
+.site .post-footer__summary a { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+.site .post-footer__summary a:hover { color: var(--amber-text); }
 
-.site .like-button {
-  font: inherit; color: var(--forest);
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px;
-  background: var(--card); border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+.site .pill-button {
+  font: inherit; font-size: 15px; font-weight: 600; color: var(--forest);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 18px; cursor: pointer;
+  background: var(--card); border: 1px solid var(--input-border); border-radius: 999px;
 }
-.site .like-button:hover { border-color: var(--input-border); }
-.site .like-button--liked svg { fill: var(--like); stroke: var(--like); }
-.site .like-button--compact {
-  font-size: 14px; gap: 6px; padding: 0 12px; margin: 0 0 0 -12px;
-  background: transparent; border: none;
-}
-.site .like-button--compact:hover { background: var(--paper-2); }
-
-.site .comment-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--ink-soft); }
+.site .pill-button:hover { color: var(--forest); background: var(--paper-2); }
+.site .pill-button--liked, .site .pill-button--liked:hover { background: #FBEDEA; border-color: var(--like); }
+.site .pill-button--liked svg { fill: var(--like); stroke: var(--like); }
 
 .comments { display: flex; flex-direction: column; gap: 18px; padding-top: 8px; }
 .comments__title { font-size: 20px; font-weight: 600; }
