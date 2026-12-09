@@ -29,6 +29,7 @@
 .site .field__label { font-size: 15px; font-weight: 600; }
 .site .field__label--small { font-size: 13px; color: var(--ink-soft); }
 .site .field__hint { font-size: 13px; color: var(--ink-soft); }
+.site .field__error { font-size: 14px; font-weight: 600; color: #8A2E1F; }
 .site .field .input { flex: none; font-size: 16px; }
 
 .site .form-errors {

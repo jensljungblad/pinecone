@@ -29,3 +29,9 @@
 
 en:
   hello: "Hello world"
+  activerecord:
+    attributes:
+      post:
+        message: "Caption"
+      comment:
+        body: "Comment"

@@ -7,19 +7,22 @@
   </div>
 
   <%= form_with model: @user, url: join_path(join_code: @account.join_code), method: :post, class: "form" do |form| %>
-    <%= render "shared/errors", record: @user %>
+    <%= render "shared/errors", record: @user, fields: %i[name username password] %>
     <div class="field">
       <%= form.label :name, "Your name", class: "field__label" %>
-      <%= form.text_field :name, class: "input", autocomplete: "name", required: true %>
+      <%= form.text_field :name, class: "input", autocomplete: "name", required: true, aria: field_error_aria(form, :name) %>
+      <%= field_error form, :name %>
     </div>
     <div class="field">
       <%= form.label :username, class: "field__label" %>
-      <%= form.text_field :username, class: "input", autocomplete: "username", autocapitalize: "none", pattern: "[a-zA-Z0-9]+", required: true %>
+      <%= form.text_field :username, class: "input", autocomplete: "username", autocapitalize: "none", pattern: "[a-zA-Z0-9]+", required: true, aria: field_error_aria(form, :username) %>
+      <%= field_error form, :username %>
       <p class="field__hint">Letters and numbers only.</p>
     </div>
     <div class="field">
       <%= form.label :password, class: "field__label" %>
-      <%= form.password_field :password, class: "input", autocomplete: "new-password", minlength: 8, required: true %>
+      <%= form.password_field :password, class: "input", autocomplete: "new-password", minlength: 8, required: true, aria: field_error_aria(form, :password) %>
+      <%= field_error form, :password %>
       <p class="field__hint">At least 8 characters.</p>
     </div>
     <%= form.submit "Join", class: "button button--block" %>

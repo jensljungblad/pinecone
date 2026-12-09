@@ -1,5 +1,5 @@
 <%= form_with(model: [ :admin, post ], class: "card form", html: { enctype: "multipart/form-data" }) do |form| %>
-  <%= render "shared/errors", record: post %>
+  <%= render "shared/errors", record: post, fields: %i[message] %>
 
   <div class="field">
     <p class="field__label">Photos</p>
@@ -9,7 +9,8 @@
 
   <div class="field">
     <%= form.label :message, "Caption", class: "field__label" %>
-    <%= form.text_area :message, rows: 3, class: "input" %>
+    <%= form.text_area :message, rows: 3, class: "input", aria: field_error_aria(form, :message) %>
+    <%= field_error form, :message %>
   </div>
 
   <%= link_to admin_users_path, class: "audience" do %>

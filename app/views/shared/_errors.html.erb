@@ -1,9 +1,12 @@
-<% if record.errors.any? %>
+<%# Errors that have no field of their own on the form. Field errors are
+    shown under each field with field_error. %>
+<% errors = record.errors.reject { |error| local_assigns.fetch(:fields, []).include?(error.attribute) } %>
+<% if errors.any? %>
   <div class="form-errors" role="alert">
     <p><b>Please fix the following:</b></p>
     <ul>
-      <% record.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
+      <% errors.each do |error| %>
+        <li><%= error.full_message %></li>
       <% end %>
     </ul>
   </div>

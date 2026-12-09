@@ -43,7 +43,9 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
     post admin_posts_path, params: { post: { message: "" } }
 
     assert_response :unprocessable_entity
-    assert_select ".form-errors", text: /Message can't be blank/
+    assert_select ".form-errors", count: 0
+    assert_select "textarea#post_message[aria-invalid=true][aria-describedby=post_message_error]"
+    assert_select "#post_message_error", text: "Caption can't be blank"
   end
 
   test "edit page can delete the post" do

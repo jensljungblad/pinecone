@@ -21,7 +21,8 @@ class JoinControllerTest < ActionDispatch::IntegrationTest
     post join_path(join_code: @code), params: { user: { name: "", username: "chandra", password: "password" } }
 
     assert_response :unprocessable_entity
-    assert_select ".form-errors"
+    assert_select "input#user_name[aria-invalid=true]"
+    assert_select "#user_name_error", text: "Name can't be blank"
   end
 
   test "an old link doesn't work" do
