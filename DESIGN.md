@@ -55,8 +55,9 @@ Everything an owner needs must work in the browser without the iOS app.
 ## Photos
 
 Never crop a photo where someone is meant to look at it. Crop only where
-photos are small and many. Which rule applies depends on what the person is
-doing, not which screen they're on:
+photos are small and many, or to trim extreme shapes in a feed preview.
+Which rule applies depends on what the person is doing, not which screen
+they're on:
 
 - **Looking at a photo** (a post's photos, the full-size viewer): show the
   whole photo at its real aspect ratio. Never crop.
@@ -64,10 +65,11 @@ doing, not which screen they're on:
   justified rows at real aspect ratios, in order.
 - **Browsing a collection on a narrow screen** (an album on a phone): a
   grid of square crops; tapping opens the photo uncropped.
-- **Scrolling a feed** (many posts in a row): real aspect ratio. On a wide
-  screen, a post's photos are laid out as on the post itself. On a narrow
-  screen, posts with several photos show one at a time, swipeable, and very
-  tall photos are capped at about 4:5 so one post doesn't fill the screen.
+- **Scrolling a feed** (many posts in a row): a feed shows a preview of each
+  post: its first photo, full width, plus "+N more" when there are more; the
+  rest are on the post itself. The photo keeps its shape between 4:5 (tall)
+  and 1.91:1 (wide); beyond that it's cropped from the center to the nearest
+  limit. Same on wide and narrow screens. The whole photo links to the post.
 - **Managing or picking photos** (thumbnails in lists, upload tiles, photo
   pickers): square crops.
 - **Checking a photo before publishing**: the whole photo, letterboxed on a
