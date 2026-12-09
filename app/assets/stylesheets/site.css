@@ -10,8 +10,8 @@
 }
 
 @font-face {
-  font-family: "Fraunces";
-  src: url("/fraunces-600-latin.woff2") format("woff2");
+  font-family: "Literata";
+  src: url("/literata-600-latin.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -32,7 +32,7 @@
   --like: #C2462E;
 
   --font-body: "DM Sans", system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-display: "Literata", Georgia, serif;
 
   margin: 0;
   min-height: 100vh;
