@@ -68,8 +68,10 @@
   gap: 12px 32px;
 }
 
-.site-header__start { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; }
-.site-header__name { font-family: var(--font-display); font-size: 28px; font-weight: 600; }
+.site-header__start { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; }
+/* Literata's tall ascent puts its letters below the middle of the line box;
+   lift them so the name lines up with the links beside it. */
+.site-header__name { font-family: var(--font-display); font-size: 28px; font-weight: 600; position: relative; top: -0.08em; }
 
 .site-header__nav { display: flex; gap: 24px; font-weight: 500; }
 .site-header__nav a[aria-current="page"] { color: var(--amber-text); }
