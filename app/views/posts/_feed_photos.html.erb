@@ -1,15 +1,11 @@
 <%# The feed shows a preview, never all photos (DESIGN.md, "Scrolling a feed"):
-    the first photo, or the first two portraits side by side, plus "+N more".
-    The whole preview links to the post. %>
-<% preview = post.preview_photos %>
-<% if preview.any? %>
-  <% more = post.photos.size - preview.size %>
-  <%= link_to post, class: class_names("feed-photos", "feed-photos--pair" => preview.size == 2,
-                                       "feed-photos--portrait" => preview.size == 1 && preview.first.portrait?),
+    the first photo, full width, plus "+N more". The whole photo links to the
+    post. %>
+<% if (photo = post.preview_photo) %>
+  <% more = post.photos.size - 1 %>
+  <%= link_to post, class: "feed-photos",
                     aria: { label: ["Open post", (pluralize(more, "more photo") if more.positive?)].compact.join(", ") } do %>
-    <% preview.each do |photo| %>
-      <%= photo_tag photo, lazy: true %>
-    <% end %>
+    <%= photo_tag photo, lazy: true, feed: true %>
     <% if more.positive? %>
       <span class="feed-photos__more" aria-hidden="true">+<%= more %> more</span>
     <% end %>

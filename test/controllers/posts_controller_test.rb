@@ -26,14 +26,26 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{dom_id(@post)} .feed-photos__more", "+2 more"
   end
 
-  test "feed previews two portraits side by side" do
+  test "feed previews only the first photo, even when the first two are portrait" do
     add_photo(@post, :portrait)
     add_photo(@post, :portrait)
 
     get posts_path
 
-    assert_select "##{dom_id(@post)} .feed-photos--pair img.photo", 2
-    assert_select "##{dom_id(@post)} .feed-photos__more", 0
+    assert_select "##{dom_id(@post)} img.photo", 1
+    assert_select "##{dom_id(@post)} a.feed-photos[href=?]", post_path(@post)
+    assert_select "##{dom_id(@post)} .feed-photos__more", "+1 more"
+  end
+
+  test "feed crops very tall photos to 4:5" do
+    attachment = add_photo(@post, :portrait)
+    attachment.file.blob.update!(metadata: attachment.file.blob.metadata.merge(width: 1000, height: 2000))
+
+    get posts_path
+    assert_select "##{dom_id(@post)} img.photo--cropped[width='800'][height='1000']"
+
+    get post_path(@post)
+    assert_select "img.photo--cropped", 0
   end
 
   test "caption comes after the photos" do

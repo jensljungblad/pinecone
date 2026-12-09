@@ -139,13 +139,11 @@
 .photos__row--portrait { justify-content: center; }
 .photos__row--portrait .photo { width: min(100%, calc(80vh * var(--ar))); }
 
-/* Feed preview: the first photo, or the first two portraits, plus "+N more"
-   (DESIGN.md, "Scrolling a feed"). */
+/* Feed preview: the first photo, full width, plus "+N more". Its shape is
+   kept between 4:5 and 1.91:1, center-cropped beyond (DESIGN.md, "Photos"). */
 
-.feed-photos { position: relative; display: flex; gap: 10px; }
-.feed-photos--pair .photo { flex: 1 1 0; }
-.feed-photos--portrait { justify-content: center; }
-.feed-photos--portrait .photo { width: min(100%, calc(80vh * var(--ar))); }
+.feed-photos { position: relative; display: block; }
+.site .photo--cropped { object-fit: cover; }
 
 .site .feed-photos__more {
   position: absolute; right: 12px; bottom: 12px;

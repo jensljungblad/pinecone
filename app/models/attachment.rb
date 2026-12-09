@@ -1,6 +1,10 @@
 class Attachment < ApplicationRecord
   DISPLAY_SIZE = 1600
 
+  # A feed preview keeps the photo's shape between 4:5 (tall) and 1.91:1
+  # (wide); anything beyond is cropped from the center (DESIGN.md, "Photos").
+  FEED_RATIOS = (4.0 / 5)..1.91
+
   belongs_to :post
 
   has_one_attached :file
@@ -40,5 +44,26 @@ class Attachment < ApplicationRecord
 
     scale = [ DISPLAY_SIZE.to_f / [ width, height ].max, 1.0 ].min
     [ (width * scale).round, (height * scale).round ]
+  end
+
+  def feed_aspect_ratio
+    aspect_ratio.clamp(FEED_RATIOS)
+  end
+
+  def feed_cropped?
+    !FEED_RATIOS.cover?(aspect_ratio)
+  end
+
+  # Width and height of the feed preview: display_dimensions, trimmed to
+  # feed_aspect_ratio.
+  def feed_dimensions
+    width, height = display_dimensions
+    return [ width, height ] unless feed_cropped?
+
+    if aspect_ratio < FEED_RATIOS.begin
+      [ width, (width / feed_aspect_ratio).round ]
+    else
+      [ (height * feed_aspect_ratio).round, height ]
+    end
   end
 end

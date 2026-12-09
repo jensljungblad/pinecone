@@ -29,11 +29,9 @@ class Post < ApplicationRecord
     attachments.select { |attachment| attachment.file.attached? }
   end
 
-  # What the feed shows on a wide screen: the first photo, or the first two
-  # side by side when both are portrait.
-  def preview_photos
-    first, second = photos.first(2)
-    second && first.portrait? && second.portrait? ? [ first, second ] : [ first ].compact
+  # The photo the feed shows for this post (DESIGN.md, "Scrolling a feed").
+  def preview_photo
+    photos.first
   end
 
   # Photos grouped for the post layout: each landscape photo gets its own

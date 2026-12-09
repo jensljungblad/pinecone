@@ -27,11 +27,14 @@ module PostsHelper
     AVATAR_COLORS[user.id % AVATAR_COLORS.size]
   end
 
-  def photo_tag(photo, lazy: false, extra_class: nil)
-    width, height = photo.display_dimensions
+  # The whole photo at its real aspect ratio. With feed: true, its shape is
+  # kept within Attachment::FEED_RATIOS and the rest is cropped from the center.
+  def photo_tag(photo, lazy: false, feed: false)
+    width, height = feed ? photo.feed_dimensions : photo.display_dimensions
     image_tag photo.display_variant,
               width: width, height: height, alt: "", loading: (lazy ? "lazy" : "eager"),
-              class: class_names("photo", extra_class, "photo--pending" => !photo.dimensions?),
+              class: class_names("photo", "photo--pending" => !photo.dimensions?,
+                                          "photo--cropped" => feed && photo.feed_cropped?),
               style: "--ratio: #{width} / #{height}; --ar: #{photo.aspect_ratio.round(4)}"
   end
 
