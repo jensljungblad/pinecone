@@ -59,6 +59,14 @@ class PostsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".site-header__account button", "Sign out"
   end
 
+  test "photos are served through the app, not redirected" do
+    add_photo(@post, :landscape)
+
+    get post_path(@post)
+
+    assert_select "img.photo[src*='/rails/active_storage/representations/proxy/']"
+  end
+
   test "unanalyzed photos are square placeholders" do
     attachment = add_photo(@post)
     attachment.file.blob.update!(metadata: { identified: true })
