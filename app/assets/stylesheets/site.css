@@ -188,6 +188,10 @@
   background: #FFFFFF; border: 1px solid var(--input-border); border-radius: 12px; resize: vertical;
 }
 
+/* Rails wraps fields with errors in this div; keep it out of the layout. */
+.site .field_with_errors { display: contents; }
+.site .field_with_errors .input { border-color: #8A2E1F; }
+
 .site .button {
   font: inherit; font-size: 15px; font-weight: 600; color: var(--paper); background: var(--forest);
   border: none; border-radius: 12px; padding: 0 18px; min-height: 48px; cursor: pointer;
