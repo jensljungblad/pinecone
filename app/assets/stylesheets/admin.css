@@ -77,7 +77,7 @@
 .site .admin-sidebar__footer a:hover, .site .admin-sidebar__footer button:hover { color: var(--paper); }
 
 .admin-main { flex: 999 1 560px; min-width: 0; padding: 40px 48px 56px; }
-.admin-main .flash { width: auto; max-width: 860px; margin: 0 0 24px; }
+.site .admin-main .flash { width: auto; max-width: 860px; margin: 0 0 24px; }
 
 .admin-page { display: flex; flex-direction: column; gap: 24px; max-width: 860px; }
 .admin-page__header { display: flex; flex-direction: column; gap: 6px; }
@@ -148,7 +148,7 @@
 
 .auth { display: flex; justify-content: center; }
 .auth-main { width: 100%; max-width: 440px; padding: 48px 24px; display: flex; flex-direction: column; gap: 22px; }
-.auth-main .flash { width: auto; margin: 0; }
+.site .auth-main .flash { width: auto; margin: 0; }
 .auth-host {
   font-size: 13px; color: var(--ink-soft); text-align: center;
   background: var(--paper-2); padding: 8px 12px; border-radius: 10px;
